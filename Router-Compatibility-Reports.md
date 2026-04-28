@@ -1,0 +1,73 @@
+# Router Compatibility Reports
+
+Last reviewed for version 1.3.20.
+
+Compatibility reports help improve support for router models that have not been tested on real hardware.
+
+Use this page when reporting a mapped-but-untested model, a new model, or firmware behavior that differs from the wiki.
+
+## Include Router Details
+
+Please include:
+
+- Router model, for example `P5`, `R700`, or `WR3000`.
+- Firmware version.
+- Router mode, for example router, bridge, access point, mesh, or modem/cellular mode.
+- Whether the router is using HTTP or HTTPS.
+- Whether the router has modem, SMS, VPN, mesh, or multi-WAN features enabled.
+
+## Include Home Assistant Details
+
+Please include:
+
+- Cudy Router integration version.
+- Home Assistant version.
+- Installation method: HACS or manual.
+- Whether this is one router or one of multiple Cudy Router entries.
+
+## Attach Diagnostics
+
+Download diagnostics from **Settings > Devices & services > Cudy Router** using the three-dot menu on the affected integration entry.
+
+Attach the diagnostics file to the [bug report form](https://github.com/usersaynoso/ha-cudy-router/issues/new?template=bug_report.yml).
+
+## Add A Debug Report
+
+Run `cudy_router.generate_debug_report` from Developer Tools.
+
+Use:
+
+```yaml
+service: cudy_router.generate_debug_report
+data:
+  include_html: true
+  max_html_chars: 3000
+```
+
+Review the report before posting it publicly.
+
+## Tell Us What Works
+
+Mention whether these areas work, are missing, or look wrong:
+
+- WAN sensors.
+- Cellular or modem sensors.
+- VPN sensors.
+- SMS entities and SMS panel.
+- Mesh node entities.
+- Connected-client devices.
+- Per-client controls.
+- Writable router settings.
+- Reboot buttons and services.
+
+## Useful Screenshots Or Notes
+
+Screenshots are optional. If you include them, avoid exposing passwords, phone numbers, message text, public IP addresses, or private device details.
+
+Plain text notes from the router web UI are often enough.
+
+## Related Pages
+
+- [[Supported Model Matrix]]
+- [[Supported Routers and Compatibility]]
+- [[Troubleshooting and Diagnostics]]

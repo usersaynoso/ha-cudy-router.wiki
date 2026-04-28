@@ -1,0 +1,85 @@
+# Troubleshooting By Symptom
+
+Last reviewed for version 1.3.20.
+
+For short answers to common questions, see [[FAQ]]. If you are testing an unverified router model, see [[Router Compatibility Reports]].
+
+## Entities Are Missing
+
+Check the basics first:
+
+1. Confirm the router model exposes the relevant page or setting in its own web UI.
+2. Check **Configure Cudy Router** options, especially connected-device and tracker options.
+3. Restart Home Assistant after updating the custom component.
+4. Run `cudy_router.generate_debug_report` and look for blocked entity reasons.
+
+Some missing entities are expected when the router firmware does not expose the related page or value.
+
+See [[Known Limitations and Firmware Quirks]] for common reasons a router may expose fewer entities than another model.
+
+## Router Cannot Connect
+
+1. Confirm the router IP address is correct.
+2. Confirm the username and password work in the router web UI.
+3. Confirm Home Assistant can reach the router over the local network.
+4. Try entering the host as an IP address without `http://` or `https://`; the integration probes the working scheme.
+
+## Too Many Client Devices
+
+Turn off **Automatically add connected devices**.
+
+Then use **Manually add connected devices** to select only the clients you want Home Assistant to keep.
+
+## Offline Clients Still Appear
+
+This can be normal.
+
+Selected manual client devices and selected `device_tracker` entities are persistent Home Assistant selections. They are not deleted only because the client is currently offline.
+
+Live client sensors and switches can become unavailable until the client reconnects. Selected trackers report `not_home`.
+
+## SMS Panel Is Missing
+
+1. Confirm your router model and firmware expose SMS support.
+2. Confirm SMS entities such as `SMS inbox`, `SMS outbox`, or `SMS unread` exist.
+3. Open **Configure Cudy Router** and enable **Show Cudy SMS in sidebar**.
+4. Try opening `/cudy-router-sms` directly.
+
+The SMS panel is only useful on SMS-capable routers.
+
+## WAN Or VPN Values Look Wrong
+
+1. Check whether the same value is visible in the router web UI.
+2. Run `cudy_router.generate_debug_report` with `include_html: true`.
+3. Attach Home Assistant diagnostics to a bug report.
+
+For multi-WAN routers, values depend on which WAN rows and status pages the router exposes.
+
+If the router model is not tested on real hardware yet, include a compatibility report with your issue.
+
+## HACS Still Shows An Old Version
+
+1. Open HACS.
+2. Find **Cudy Router**.
+3. Use the repository menu and select **Update information**.
+4. Download the newer version if HACS offers it.
+5. Restart Home Assistant.
+
+If HACS still does not show a new release, check the GitHub releases page and wait for HACS metadata to refresh.
+
+## Debug Report Is Too Large
+
+Run `cudy_router.generate_debug_report` with a smaller `max_html_chars` value, or set `include_html` to `false`.
+
+```yaml
+service: cudy_router.generate_debug_report
+data:
+  include_html: false
+  max_html_chars: 0
+```
+
+## Related Pages
+
+- [[Error Messages and Repairs]]
+- [[Troubleshooting and Diagnostics]]
+- [[FAQ]]

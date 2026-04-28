@@ -1,0 +1,57 @@
+# Known Limitations and Firmware Quirks
+
+Last reviewed for version 1.3.20.
+
+## Entity Availability Varies
+
+Different Cudy models and firmware versions expose different LuCI pages, labels, fields, and controls.
+
+The integration creates entities only when the router model map or live parsed router data proves support.
+
+## Read-Only Data And Writable Settings Differ
+
+Some routers expose status values but not matching writable controls.
+
+For example, a router may show Wi-Fi or VPN status but not expose the configuration page needed to create a working switch or select.
+
+## Multi-WAN Differences
+
+Multi-WAN routers can expose WAN rows differently by model and firmware.
+
+R700-style routers may expose WAN1/WAN2/WAN3/WAN4 values, but the exact labels and available fields depend on the returned router pages.
+
+## VPN Page Differences
+
+VPN protocol, tunnel IP, and connected-client count may come from different router pages.
+
+Some firmware versions expose only part of that data.
+
+## SMS Requires SMS-Capable Firmware
+
+The SMS panel and SMS entities require router firmware that exposes SMS pages.
+
+Routers without SMS support will not show the SMS panel as a useful feature.
+
+## Self-Signed HTTPS
+
+Cudy routers commonly use self-signed HTTPS certificates. The integration disables SSL verification to avoid local connection failures.
+
+Only configure trusted router addresses on your local network.
+
+## AT Commands Are Advanced
+
+`cudy_router.send_at_command` sends raw AT commands to the modem through the router web UI.
+
+AT commands can expose sensitive details or change modem behavior. Use them only when you know what the command does.
+
+## Temporary Unavailability Is Expected
+
+Entities may become temporarily unavailable when the router is busy, rebooting, changing modem state, or returning a different page layout.
+
+If the value stays wrong after the router is stable, collect diagnostics and a debug report.
+
+## Related Pages
+
+- [[Supported Model Matrix]]
+- [[Troubleshooting by Symptom]]
+- [[Router Compatibility Reports]]

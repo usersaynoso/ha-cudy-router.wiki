@@ -1,0 +1,124 @@
+# Common Automations
+
+Last reviewed for version 1.3.20.
+
+## Contents
+
+- [Send An SMS From An Automation](#send-an-sms-from-an-automation)
+- [Notify When WAN Status Changes](#notify-when-wan-status-changes)
+- [Restart The 5G Connection After An Outage](#restart-the-5g-connection-after-an-outage)
+- [Reboot The Router On A Schedule](#reboot-the-router-on-a-schedule)
+- [Alert When VPN Client Count Changes](#alert-when-vpn-client-count-changes)
+- [Use A Specific Router In Multi-Router Setups](#use-a-specific-router-in-multi-router-setups)
+- [Generate A Debug Report](#generate-a-debug-report)
+
+These examples are starting points. Replace entity IDs, phone numbers, messages, and `entry_id` values with the ones from your Home Assistant instance.
+
+## Send An SMS From An Automation
+
+```yaml
+alias: Send Cudy SMS when door opens
+trigger:
+  - platform: state
+    entity_id: binary_sensor.front_door
+    to: "on"
+action:
+  - service: cudy_router.send_sms
+    data:
+      phone_number: "+441234567890"
+      message: "Front door opened"
+mode: single
+```
+
+## Notify When WAN Status Changes
+
+```yaml
+alias: Notify when Cudy WAN changes
+trigger:
+  - platform: state
+    entity_id: sensor.cudy_router_wan_protocol
+action:
+  - service: persistent_notification.create
+    data:
+      title: Cudy WAN changed
+      message: "WAN value is now {{ states('sensor.cudy_router_wan_protocol') }}"
+mode: single
+```
+
+## Restart The 5G Connection After An Outage
+
+```yaml
+alias: Restart Cudy 5G after WAN outage
+trigger:
+  - platform: state
+    entity_id: sensor.cudy_router_wan_protocol
+    to: "unavailable"
+    for: "00:05:00"
+action:
+  - service: cudy_router.restart_5g_connection
+    data: {}
+mode: single
+```
+
+## Reboot The Router On A Schedule
+
+```yaml
+alias: Weekly Cudy router reboot
+trigger:
+  - platform: time
+    at: "04:00:00"
+condition:
+  - condition: time
+    weekday:
+      - sun
+action:
+  - service: cudy_router.reboot_router
+    data: {}
+mode: single
+```
+
+## Alert When VPN Client Count Changes
+
+```yaml
+alias: Notify when Cudy VPN clients change
+trigger:
+  - platform: state
+    entity_id: sensor.cudy_router_vpn_clients
+action:
+  - service: persistent_notification.create
+    data:
+      title: Cudy VPN clients changed
+      message: "VPN clients: {{ states('sensor.cudy_router_vpn_clients') }}"
+mode: single
+```
+
+## Use A Specific Router In Multi-Router Setups
+
+Add `entry_id` when you have more than one Cudy Router integration entry.
+
+```yaml
+alias: Reboot secondary Cudy router
+trigger:
+  - platform: time
+    at: "04:30:00"
+action:
+  - service: cudy_router.reboot_router
+    data:
+      entry_id: "abcd1234"
+mode: single
+```
+
+## Generate A Debug Report
+
+```yaml
+service: cudy_router.generate_debug_report
+data:
+  include_html: true
+  max_html_chars: 3000
+```
+
+## Related Pages
+
+- [[Services and Example Calls]]
+- [[Dashboard Examples]]
+- [[Entity Naming and Finding Entities]]
