@@ -1,6 +1,6 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.22.
 
 This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** has been tested on real hardware so far. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
 
@@ -35,6 +35,7 @@ This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** h
 | TR3000 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
 | WR3000E | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
 | WR3000 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
+| WR3000S | Router | No | Core, VPN, Clients, Settings | WAN detail support added from diagnostics in 1.3.22; needs full compatibility report. |
 | WR1500 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
 | WR1300V4.0 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
 | WR1300E | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |

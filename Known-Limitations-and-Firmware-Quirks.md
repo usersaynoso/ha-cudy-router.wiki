@@ -1,6 +1,6 @@
 # Known Limitations and Firmware Quirks
 
-Last reviewed for version 1.3.21.
+Last reviewed for version 1.3.22.
 
 ## Entity Availability Varies
 
@@ -19,6 +19,8 @@ For example, a router may show Wi-Fi or VPN status but not expose the configurat
 Multi-WAN routers can expose WAN rows differently by model and firmware.
 
 R700-style routers may expose WAN1/WAN2/WAN3/WAN4 values, but the exact labels and available fields depend on the returned router pages.
+
+Some single-WAN routers, including WR3000S-style firmware, expose richer WAN data on the WAN detail page instead of separate byte-counter labels. When available, the integration uses those detail values for connected time, public IP, WAN IP address, and session upload/download totals.
 
 ## VPN Page Differences
 

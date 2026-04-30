@@ -1,6 +1,6 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.22.
 
 Compatibility reports help improve support for router models that have not been tested on real hardware.
 
@@ -10,7 +10,7 @@ Use this page when reporting a mapped-but-untested model, a new model, or firmwa
 
 Please include:
 
-- Router model, for example `P5`, `R700`, or `WR3000`.
+- Router model, for example `P5`, `R700`, `WR3000`, or `WR3000S`.
 - Firmware version.
 - Router mode, for example router, bridge, access point, mesh, or modem/cellular mode.
 - Whether the router is using HTTP or HTTPS.
@@ -51,6 +51,7 @@ Review the report before posting it publicly.
 Mention whether these areas work, are missing, or look wrong:
 
 - WAN sensors.
+- WAN connected time, public IP, WAN IP address, and upload/download totals if your router exposes them.
 - Cellular or modem sensors.
 - VPN sensors.
 - SMS entities and SMS panel.

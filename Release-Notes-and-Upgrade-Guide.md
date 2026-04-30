@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.21.
+Last reviewed for version 1.3.22.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.21**.
+Current documented version: **1.3.22**.
+
+## Version 1.3.22
+
+This release adds WR3000S WAN status support and fixes a case where WAN values could be hidden when a router was treated as a best-effort unknown model.
+
+Users may notice:
+
+- WR3000S routers can now expose WAN connected time, public IP, WAN IP address, and session upload/download values when the router returns them on the WAN detail page.
+- WAN values are no longer suppressed just because an empty modem probe ran first. This helps non-cellular routers keep real WAN data visible.
+- P5 and other cellular routers still avoid duplicate WAN entities when the matching modem/cellular entity already has a real value.
+- WR3000S is now mapped as a standard router model instead of falling through to the permissive unknown-model profile.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant.
 
 ## Version 1.3.21
 
