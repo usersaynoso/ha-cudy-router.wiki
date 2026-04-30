@@ -1,6 +1,6 @@
 # Troubleshooting By Symptom
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.21.
 
 For short answers to common questions, see [[FAQ]]. If you are testing an unverified router model, see [[Router Compatibility Reports]].
 
@@ -54,6 +54,8 @@ The SMS panel is only useful on SMS-capable routers.
 3. Attach Home Assistant diagnostics to a bug report.
 
 For multi-WAN routers, values depend on which WAN rows and status pages the router exposes.
+
+For VPN routers, protocol, tunnel IP, and client count can come from different pages. If one of those values still looks wrong after version 1.3.21, include the debug report with HTML so the returned VPN page layout can be checked.
 
 If the router model is not tested on real hardware yet, include a compatibility report with your issue.
 

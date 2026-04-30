@@ -1,12 +1,26 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.21.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.20**.
+Current documented version: **1.3.21**.
+
+## Version 1.3.21
+
+This release fixes VPN status selection when a router exposes multiple VPN status pages at the same time.
+
+Users may notice:
+
+- The VPN protocol sensor now follows the selected VPN protocol from the router settings page when that information is available.
+- Inactive VPN protocol pages should no longer override the active protocol. For example, an OpenVPN Server setup should not show as PPTP Client only because the PPTP status page still returns stale data.
+- R700 routers using PPTP should keep the VPN client count from the active PPTP/device data instead of being forced back to 0 by an inactive OpenVPN Server page.
+- The HACS installation button in the project documentation now opens in a new browser tab.
+- The wiki guidance was expanded so users can find release notes, upgrade steps, and troubleshooting pages more easily.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant.
 
 For each release, this page should be updated with:
 

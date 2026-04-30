@@ -1,6 +1,6 @@
 # Known Limitations and Firmware Quirks
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.21.
 
 ## Entity Availability Varies
 
@@ -25,6 +25,8 @@ R700-style routers may expose WAN1/WAN2/WAN3/WAN4 values, but the exact labels a
 VPN protocol, tunnel IP, and connected-client count may come from different router pages.
 
 Some firmware versions expose only part of that data.
+
+When the router settings page exposes the selected VPN protocol, the integration prefers the matching protocol-specific status page and ignores inactive protocol pages for the main VPN status. Generic VPN pages may still be used when the active protocol page does not expose a connected-client count.
 
 ## SMS Requires SMS-Capable Firmware
 
