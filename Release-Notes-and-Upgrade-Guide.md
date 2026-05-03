@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.22.
+Last reviewed for version 1.3.23.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.22**.
+Current documented version: **1.3.23**.
+
+## Version 1.3.23
+
+This release fixes a startup failure caused by a partial Beautiful Soup dependency import inside Home Assistant.
+
+Users may notice:
+
+- The Cudy Router integration should no longer fail setup with `module 'bs4' has no attribute 'Tag'`.
+- Router login and data collection continue to work with the current Cudy P5 firmware shape.
+- The integration now repairs stale Beautiful Soup selector-module references more carefully after a broken import attempt.
+- Release notes now get a small touch of humour. Not enough to distract from the fix, just enough to prove the changelog had a cup of tea.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant so the repaired Python module is loaded.
 
 ## Version 1.3.22
 
