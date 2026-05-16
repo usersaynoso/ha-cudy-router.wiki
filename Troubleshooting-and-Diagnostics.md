@@ -1,6 +1,6 @@
 # Troubleshooting and Diagnostics
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.24.
 
 For a step-by-step list of common problems, see [[Troubleshooting by Symptom]].
 
@@ -33,6 +33,8 @@ It returns a redacted Markdown report and also writes the same report to the Hom
 Diagnostics include an entity catalog that lists created entities, live supported entities that should be available, and blocked entities with reasons such as unsupported model, missing router page, empty parsed value, or disabled option.
 
 Use the standard Home Assistant diagnostics download when opening an issue. Use the debug report when a maintainer needs a readable summary of router page parsing, blocked entities, or endpoint behavior.
+
+For WISP-capable models, diagnostics and debug reports include WISP endpoint probes and WISP entity catalog rows. This helps separate WISP uplink status from modem/cellular radio status on LTE/5G routers.
 
 ## Reporting Issues
 

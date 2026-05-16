@@ -1,6 +1,6 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.22.
+Last reviewed for version 1.3.24.
 
 Compatibility reports help improve support for router models that have not been tested on real hardware.
 
@@ -15,6 +15,7 @@ Please include:
 - Router mode, for example router, bridge, access point, mesh, or modem/cellular mode.
 - Whether the router is using HTTP or HTTPS.
 - Whether the router has modem, SMS, VPN, mesh, or multi-WAN features enabled.
+- Whether the router uses WISP as its primary uplink, fallback uplink, or not at all.
 
 ## Include Home Assistant Details
 
@@ -54,6 +55,7 @@ Mention whether these areas work, are missing, or look wrong:
 - WAN connected time, public IP, WAN IP address, and upload/download totals if your router exposes them.
 - Cellular or modem sensors.
 - VPN sensors.
+- WISP sensors, especially WISP status, SSID, protocol, signal, and whether the **WISP enabled** switch appears.
 - SMS entities and SMS panel.
 - Mesh node entities.
 - Connected-client devices.

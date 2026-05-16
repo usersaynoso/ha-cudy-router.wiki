@@ -1,6 +1,6 @@
 # Troubleshooting By Symptom
 
-Last reviewed for version 1.3.22.
+Last reviewed for version 1.3.24.
 
 For short answers to common questions, see [[FAQ]]. If you are testing an unverified router model, see [[Router Compatibility Reports]].
 
@@ -60,6 +60,22 @@ For WR3000S-style WAN detail pages, version 1.3.22 can expose connected time, pu
 For VPN routers, protocol, tunnel IP, and client count can come from different pages. If one of those values still looks wrong after version 1.3.21, include the debug report with HTML so the returned VPN page layout can be checked.
 
 If the router model is not tested on real hardware yet, include a compatibility report with your issue.
+
+## WISP Is The Primary WAN But Cellular Entities Still Show
+
+This can be normal on LTE/5G routers.
+
+Cellular/modem entities describe the mobile radio and SIM state. They do not always mean cellular is the active primary uplink.
+
+For WISP-capable models on version 1.3.24 or later, check the WISP entities instead:
+
+- WISP status.
+- WISP SSID.
+- WISP protocol.
+- WISP signal and quality.
+- WISP channel details.
+
+If those entities are missing on a model that should support WISP, run `cudy_router.generate_debug_report` with `include_html: true` and include a compatibility report.
 
 ## HACS Still Shows An Old Version
 

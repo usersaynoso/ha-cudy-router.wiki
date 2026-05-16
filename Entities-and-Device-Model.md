@@ -1,6 +1,6 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.24.
 
 ## Contents
 
@@ -56,6 +56,12 @@ Protocol, Connected time, Public IP, WAN IP, WAN Subnet mask, Gateway, DNS, WAN 
 
 When both modem and WAN modules are present, duplicate fields (connected time, public IP, WAN IP, session upload/download) are suppressed from the WAN module to avoid redundant entities.
 
+### WISP
+
+WISP status, WISP SSID, WISP BSSID, WISP signal, WISP quality, WISP channel, WISP channel width, WISP protocol, WISP transmit power.
+
+On LTE/5G routers, WISP entities can coexist with modem entities. Modem entities describe the cellular radio; WISP entities describe the host-network uplink.
+
 ### Data Usage
 
 Current session traffic, Monthly traffic, Total traffic.
@@ -104,7 +110,9 @@ Each mesh node can expose: Name, Model, MAC address, Firmware, Status, IP addres
 
 ### Router Configuration Switches
 
-Cellular enabled, Data roaming, Smart Connect, WiFi 2.4G enabled, WiFi 5G enabled, WiFi 2.4G hidden network, WiFi 5G hidden network, WiFi 2.4G separate clients, WiFi 5G separate clients, VPN enabled, VPN site-to-site, Auto update, LED.
+Cellular enabled, Data roaming, Smart Connect, WiFi 2.4G enabled, WiFi 5G enabled, WiFi 2.4G hidden network, WiFi 5G hidden network, WiFi 2.4G separate clients, WiFi 5G separate clients, VPN enabled, VPN site-to-site, Auto update, WISP enabled, LED.
+
+The WISP enabled switch appears only when the router exposes the safe writable WISP enabled field.
 
 ### Mesh Node Switches
 
@@ -127,7 +135,7 @@ Settings like the SIM slot can be changed directly from Home Assistant, for exam
 
 ## What the Integration Reads
 
-Depending on the detected router model and available pages, the integration reads and parses data from: modem/cellular status, connected device lists, system status, data-usage pages, SMS status, Wi-Fi status, LAN status, VPN status, DHCP status, WAN status, cellular configuration, wireless configuration, VPN configuration, auto-update configuration, and mesh status.
+Depending on the detected router model and available pages, the integration reads and parses data from: modem/cellular status, connected device lists, system status, data-usage pages, SMS status, Wi-Fi status, WISP status and configuration pages, LAN status, VPN status, DHCP status, WAN status, cellular configuration, wireless configuration, VPN configuration, auto-update configuration, and mesh status.
 
 ## Related Pages
 

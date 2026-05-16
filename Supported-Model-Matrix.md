@@ -1,6 +1,6 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.22.
+Last reviewed for version 1.3.24.
 
 This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** has been tested on real hardware so far. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
 
@@ -12,45 +12,68 @@ This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** h
 - **Mesh:** mesh node devices, mesh sensors, LED control, and reboot where exposed.
 - **Clients:** connected-client summary and per-client entities where exposed.
 - **Multi-WAN:** multiple WAN interface sensors and load balancing where exposed.
+- **WISP:** WISP/host-network uplink status where exposed; the WISP enabled switch appears only when the router exposes the safe enabled form field.
 
 ## Model Matrix
 
 | Model | Family | Real hardware tested | Expected feature families | Notes |
 | --- | --- | --- | --- | --- |
 | P5 | 4G/5G router | Yes | Core, Cellular, SMS, Clients, Settings | Current real-hardware baseline. |
-| P2 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
+| P2 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | P4 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
-| LT15E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
-| LT700E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
-| LT500 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
-| LT400E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
-| LT300V3 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
-| LT700-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
-| LT400-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
-| IR02 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
+| LT15E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT18 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT700E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT700V | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT700-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT500 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT500E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT500-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT400 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT400E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT400V | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT400-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT300 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | LT300 emulator is the support source for LT300 V2-style WISP pages. |
+| LT300V2 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | User diagnostics reported this as `LT300 V2.0`; WISP support added in 1.3.24. |
+| LT300V3 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| IR02 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| IR04 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | R700 | Router | No | Core, Multi-WAN, VPN, Clients, Settings | Multi-WAN behavior needs real-hardware reports. |
 | WR11000 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
 | WR6500 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
 | WR3600H | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| TR3000 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| WR3000E | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| WR3000 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| WR3000S | Router | No | Core, VPN, Clients, Settings | WAN detail support added from diagnostics in 1.3.22; needs full compatibility report. |
-| WR1500 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
+| TR3000 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| TR1200 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR3000E | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR3000EV2 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR3000 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR3000V2 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR3000S | Router | No | Core, VPN, Clients, Settings, WISP | WAN detail support added from diagnostics in 1.3.22; needs full compatibility report. |
+| WR3000P | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR1500 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR1300 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
 | WR1300V4.0 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| WR1300E | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| WR1300EV2 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| TR1200 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| WR1200 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| WR300S | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
-| M11000 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings | Needs compatibility report. |
-| M3000 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings | Needs compatibility report. |
-| M1500 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings | Needs compatibility report. |
-| M1200 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings | Needs compatibility report. |
-| RE3600 | Extender | No | Core, Clients | Needs compatibility report. |
-| RE1500 | Extender | No | Core, Clients | Needs compatibility report. |
-| RE1200 | Extender | No | Core, Clients | Needs compatibility report. |
-| RE1200-Outdoor | Extender | No | Core, Clients | Needs compatibility report. |
+| WR1300E | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR1300EV2 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR1300S | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR1200 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR1200E | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR300 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR300S | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| M11000 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
+| M3000 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
+| M3000S | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
+| M1800 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
+| M1500 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
+| M1300 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
+| M1200 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
+| X6 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
+| RE3600 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
+| RE3000 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
+| RE1800 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
+| RE1500 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
+| RE1200 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
+| RE1200-Outdoor | Extender | No | Core, Clients, WISP | Needs compatibility report. |
 
 ## Related Pages
 

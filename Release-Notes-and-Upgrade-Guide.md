@@ -1,12 +1,27 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.23.
+Last reviewed for version 1.3.24.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.23**.
+Current documented version: **1.3.24**.
+
+## Version 1.3.24
+
+This release adds WISP as a first-class uplink for supported Cudy routers, including LT300 V2 devices reported by the router as `LT300 V2.0`.
+
+Users may notice:
+
+- Supported WISP routers can now expose WISP status, SSID, BSSID, signal, quality, channel, channel width, protocol, and transmit power sensors.
+- Routers that expose the safe WISP enabled form field can also show a **WISP enabled** configuration switch.
+- LT300 V2 users who use WISP as the primary WAN should now have explicit WISP entities instead of only seeing cellular/modem entities and wondering why Home Assistant thinks the router is living its best 4G-only life.
+- Existing modem entities stay visible because they describe the cellular radio, not necessarily the active primary uplink.
+- Diagnostics and debug reports now include WISP endpoint probes and entity catalog rows, with the existing redaction handling applied.
+- WISP entities are only created for mapped WISP-capable models or when live parsed data proves the module exists; unsupported routers should not grow mystery WISP entities.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. After restart, open the router device and look for the new WISP entities if your model supports WISP.
 
 ## Version 1.3.23
 
