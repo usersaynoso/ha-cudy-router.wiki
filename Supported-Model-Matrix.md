@@ -1,6 +1,6 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.24.
+Last reviewed for version 1.3.25.
 
 This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** has been tested on real hardware so far. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
 
@@ -12,7 +12,7 @@ This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** h
 - **Mesh:** mesh node devices, mesh sensors, LED control, and reboot where exposed.
 - **Clients:** connected-client summary and per-client entities where exposed.
 - **Multi-WAN:** multiple WAN interface sensors and load balancing where exposed.
-- **WISP:** WISP/host-network uplink status where exposed; the WISP enabled switch appears only when the router exposes the safe enabled form field.
+- **WISP:** WISP/host-network uplink status and public IP where exposed; the WISP enabled switch appears only when the router exposes the safe enabled form field.
 
 ## Model Matrix
 

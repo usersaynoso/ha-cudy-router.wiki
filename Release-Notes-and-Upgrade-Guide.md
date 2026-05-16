@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.24.
+Last reviewed for version 1.3.25.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.24**.
+Current documented version: **1.3.25**.
+
+## Version 1.3.25
+
+This release fills in the missing WISP public IP value for routers that show it in the WISP GUI.
+
+Users may notice:
+
+- Supported WISP routers can now expose a **WISP public IP** sensor when the router returns that field from the WISP status or data pages.
+- The WISP public IP is separate from the modem public IP, so LT300 V2 users can see the address for the WISP uplink without having the cellular radio steal the spotlight.
+- Debug reports now prove whether the WISP public IP was present in parsed WISP endpoint output while keeping the address redacted.
+- The existing WISP model gating, WISP enabled switch behavior, and modem entities remain unchanged.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. After restart, open the router device and look for **WISP public IP** if your router firmware exposes it.
 
 ## Version 1.3.24
 

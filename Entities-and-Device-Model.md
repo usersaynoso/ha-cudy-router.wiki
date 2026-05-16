@@ -1,6 +1,6 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.24.
+Last reviewed for version 1.3.25.
 
 ## Contents
 
@@ -58,7 +58,7 @@ When both modem and WAN modules are present, duplicate fields (connected time, p
 
 ### WISP
 
-WISP status, WISP SSID, WISP BSSID, WISP signal, WISP quality, WISP channel, WISP channel width, WISP protocol, WISP transmit power.
+WISP status, WISP SSID, WISP BSSID, WISP public IP, WISP signal, WISP quality, WISP channel, WISP channel width, WISP protocol, WISP transmit power.
 
 On LTE/5G routers, WISP entities can coexist with modem entities. Modem entities describe the cellular radio; WISP entities describe the host-network uplink.
 

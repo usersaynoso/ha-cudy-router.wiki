@@ -1,6 +1,6 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.24.
+Last reviewed for version 1.3.25.
 
 Compatibility reports help improve support for router models that have not been tested on real hardware.
 
@@ -55,7 +55,7 @@ Mention whether these areas work, are missing, or look wrong:
 - WAN connected time, public IP, WAN IP address, and upload/download totals if your router exposes them.
 - Cellular or modem sensors.
 - VPN sensors.
-- WISP sensors, especially WISP status, SSID, protocol, signal, and whether the **WISP enabled** switch appears.
+- WISP sensors, especially WISP status, SSID, public IP, protocol, signal, and whether the **WISP enabled** switch appears.
 - SMS entities and SMS panel.
 - Mesh node entities.
 - Connected-client devices.

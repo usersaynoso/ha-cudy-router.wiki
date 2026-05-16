@@ -1,6 +1,6 @@
 # Troubleshooting By Symptom
 
-Last reviewed for version 1.3.24.
+Last reviewed for version 1.3.25.
 
 For short answers to common questions, see [[FAQ]]. If you are testing an unverified router model, see [[Router Compatibility Reports]].
 
@@ -71,11 +71,12 @@ For WISP-capable models on version 1.3.24 or later, check the WISP entities inst
 
 - WISP status.
 - WISP SSID.
+- WISP public IP, if the router shows one in the WISP GUI.
 - WISP protocol.
 - WISP signal and quality.
 - WISP channel details.
 
-If those entities are missing on a model that should support WISP, run `cudy_router.generate_debug_report` with `include_html: true` and include a compatibility report.
+If those entities are missing on a model that should support WISP, run `cudy_router.generate_debug_report` with `include_html: true` and include a compatibility report. Version 1.3.25 and later debug reports include redacted WISP parser output, which can confirm whether the router exposed a WISP public IP value.
 
 ## HACS Still Shows An Old Version
 
