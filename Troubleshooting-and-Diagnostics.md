@@ -1,6 +1,6 @@
 # Troubleshooting and Diagnostics
 
-Last reviewed for version 1.3.26.
+Last reviewed for version 1.3.27.
 
 For a step-by-step list of common problems, see [[Troubleshooting by Symptom]].
 
@@ -34,7 +34,7 @@ Diagnostics include an entity catalog that lists created entities, live supporte
 
 Use the standard Home Assistant diagnostics download when opening an issue. Use the debug report when a maintainer needs a readable summary of router page parsing, blocked entities, or endpoint behavior.
 
-For WISP-capable models, diagnostics and debug reports include WISP endpoint probes, WISP parser output, and WISP entity catalog rows. Version 1.3.26 includes the full WISP page as well as compact WISP endpoints. If the router exposes a WISP public IP, the report shows that field in redacted form. This helps separate WISP uplink status from modem/cellular radio status on LTE/5G routers.
+For WISP-capable models, diagnostics and debug reports include WISP endpoint probes, WISP parser output, and WISP entity catalog rows. Version 1.3.27 includes detailed WISP status route candidates, the full WISP page, and compact WISP endpoints. If the router exposes a WISP public IP, the report shows that field in redacted form. This helps separate WISP uplink status from modem/cellular radio status on LTE/5G routers.
 
 ## Reporting Issues
 

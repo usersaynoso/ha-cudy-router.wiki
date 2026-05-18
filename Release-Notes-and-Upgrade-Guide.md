@@ -1,20 +1,34 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.26.
+Last reviewed for version 1.3.27.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.26**.
+Current documented version: **1.3.27**.
 
-## Version 1.3.26
+## Version 1.3.27
 
-This release fixes WISP public IP detection on LT300 V2 firmware that shows the value on the full WISP page instead of the compact WISP status/data endpoints.
+This release follows up on LT300 V2 WISP public IP detection for firmware that shows the value in the router UI but returns only the outer LuCI shell from the normal WISP page URL.
 
 Users may notice:
 
-- The **WISP public IP** sensor should now appear when the router web UI shows a public IP under **System Status > WISP**.
+- The **WISP public IP** sensor should now appear on LT300 V2-style firmware when the router exposes that value through the detailed WISP status route.
+- The integration now probes extra WISP detail/status routes before falling back to the compact WISP status and data endpoints.
+- WISP radio details from the JSON data endpoint are still merged with the public IP from the richer status table, so SSID, BSSID, channel, channel width, protocol, signal, and transmit power stay together.
+- Diagnostics now include the new WISP route candidates, which should make future reports less like playing hide-and-seek with a router web UI.
+- Existing WISP switches, cellular/modem entities, connected-device options, and tracker behavior are unchanged.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. After restart, open the router device and look for **WISP public IP** if your router web UI shows that value under **System Status > WISP**.
+
+## Version 1.3.26
+
+This release attempted to improve WISP public IP detection on LT300 V2 firmware that shows the value on the full WISP page instead of the compact WISP status/data endpoints.
+
+Users may notice:
+
+- The **WISP public IP** sensor may appear when the router web UI returns the full WISP table directly.
 - The integration now probes the full WISP page as well as the compact WISP endpoints, so firmware that hides the good stuff on the bigger page is covered.
 - WISP BSSID, channel, channel width, and protocol values can also be preserved from the full WISP table when the router exposes them there.
 - Diagnostics and debug reports now include the full WISP page probe with redacted parser output, making it easier to confirm whether the router exposed the public IP.

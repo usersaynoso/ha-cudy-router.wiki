@@ -1,6 +1,6 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.26.
+Last reviewed for version 1.3.27.
 
 This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** has been tested on real hardware so far. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
 
@@ -12,7 +12,7 @@ This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** h
 - **Mesh:** mesh node devices, mesh sensors, LED control, and reboot where exposed.
 - **Clients:** connected-client summary and per-client entities where exposed.
 - **Multi-WAN:** multiple WAN interface sensors and load balancing where exposed.
-- **WISP:** WISP/host-network uplink status and public IP where exposed, including full WISP status pages on LT300 V2-style firmware; the WISP enabled switch appears only when the router exposes the safe enabled form field.
+- **WISP:** WISP/host-network uplink status and public IP where exposed, including detailed WISP status routes on LT300 V2-style firmware; the WISP enabled switch appears only when the router exposes the safe enabled form field.
 
 ## Model Matrix
 
@@ -34,7 +34,7 @@ This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** h
 | LT400V | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT400-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT300 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | LT300 emulator is the support source for LT300 V2-style WISP pages. |
-| LT300V2 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | User diagnostics reported this as `LT300 V2.0`; WISP support added in 1.3.24 and full-page WISP public IP probing improved in 1.3.26. |
+| LT300V2 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | User diagnostics reported this as `LT300 V2.0`; WISP support added in 1.3.24, public IP probing started in 1.3.25, and detailed WISP status probing improved in 1.3.27. |
 | LT300V3 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | IR02 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | IR04 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
