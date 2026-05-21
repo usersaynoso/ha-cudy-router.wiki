@@ -1,6 +1,6 @@
 # Troubleshooting By Symptom
 
-Last reviewed for version 1.3.27.
+Last reviewed for version 1.3.28.
 
 For short answers to common questions, see [[FAQ]]. If you are testing an unverified router model, see [[Router Compatibility Reports]].
 
@@ -55,6 +55,8 @@ The SMS panel is only useful on SMS-capable routers.
 
 For multi-WAN routers, values depend on which WAN rows and status pages the router exposes.
 
+For R700-style multi-WAN routers, version 1.3.28 probes the individual WAN aliases even if the load-balancing summary only reports WAN1. This should restore WAN2/WAN3/WAN4 entities when the router exposes real data on those individual WAN pages.
+
 For WR3000S-style WAN detail pages, version 1.3.22 can expose connected time, public IP, WAN IP address, and session upload/download totals when those values are present in diagnostics.
 
 For VPN routers, protocol, tunnel IP, and client count can come from different pages. If one of those values still looks wrong after version 1.3.21, include the debug report with HTML so the returned VPN page layout can be checked.
@@ -76,7 +78,7 @@ For WISP-capable models on version 1.3.24 or later, check the WISP entities inst
 - WISP signal and quality.
 - WISP channel details.
 
-If those entities are missing on a model that should support WISP, run `cudy_router.generate_debug_report` with `include_html: true` and include a compatibility report. Version 1.3.27 and later debug reports include detailed WISP status route probes, the full WISP page probe, and redacted WISP parser output, which can confirm whether the router exposed a WISP public IP value.
+If those entities are missing on a model that should support WISP, run `cudy_router.generate_debug_report` with `include_html: true` and include a compatibility report. Version 1.3.28 and later debug reports include detailed WISP status route probes, the full WISP page probe, likely WISP station interface probes, discovered WISP page AJAX routes, and redacted WISP parser output, which can confirm whether the router exposed a WISP public IP value.
 
 ## HACS Still Shows An Old Version
 

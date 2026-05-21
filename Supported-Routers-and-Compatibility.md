@@ -1,6 +1,6 @@
 # Supported Routers and Compatibility
 
-Last reviewed for version 1.3.26.
+Last reviewed for version 1.3.28.
 
 Only the **Cudy P5** has been tested on real hardware so far.
 
@@ -29,6 +29,8 @@ R700 and other multi-WAN routers can expose per-interface WAN sensors when the r
 
 Load balancing sensors are created only for WANs currently shown by the router.
 
+Version 1.3.28 probes the individual R700 WAN aliases even when the load-balancing summary is incomplete, so WAN2/WAN3/WAN4 can still appear if their own status pages expose real data.
+
 ## WAN Detail Notes
 
 WR3000S-style WAN detail pages can expose connected time, public IP, WAN IP address, and session upload/download totals on the main WAN detail endpoint. Version 1.3.22 maps WR3000S as a standard router and keeps those WAN values visible when the router returns them.
@@ -39,7 +41,7 @@ Version 1.3.24 adds a separate WISP module for emulator-confirmed WISP-capable m
 
 WISP sensors describe the host-network uplink: status, SSID, BSSID, public IP, signal, quality, channel, channel width, protocol, and transmit power when the router exposes those values. The **WISP enabled** switch is created only when the router exposes the real writable enabled field.
 
-Version 1.3.26 also checks the full WISP status page used by LT300 V2 firmware when public IP, BSSID, channel, or channel width values are not present on the compact WISP status/data endpoints.
+Version 1.3.26 also checks the full WISP status page used by LT300 V2 firmware when public IP, BSSID, channel, or channel width values are not present on the compact WISP status/data endpoints. Version 1.3.28 expands diagnostics with likely WISP station interface probes and discovered WISP page routes.
 
 Cellular/modem entities can still appear on LTE/5G routers because they describe the cellular radio. Use the WISP status and protocol entities to confirm when WISP is the active primary uplink.
 

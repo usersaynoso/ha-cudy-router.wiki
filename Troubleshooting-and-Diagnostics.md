@@ -1,6 +1,6 @@
 # Troubleshooting and Diagnostics
 
-Last reviewed for version 1.3.27.
+Last reviewed for version 1.3.28.
 
 For a step-by-step list of common problems, see [[Troubleshooting by Symptom]].
 
@@ -34,7 +34,9 @@ Diagnostics include an entity catalog that lists created entities, live supporte
 
 Use the standard Home Assistant diagnostics download when opening an issue. Use the debug report when a maintainer needs a readable summary of router page parsing, blocked entities, or endpoint behavior.
 
-For WISP-capable models, diagnostics and debug reports include WISP endpoint probes, WISP parser output, and WISP entity catalog rows. Version 1.3.27 includes detailed WISP status route candidates, the full WISP page, and compact WISP endpoints. If the router exposes a WISP public IP, the report shows that field in redacted form. This helps separate WISP uplink status from modem/cellular radio status on LTE/5G routers.
+For WISP-capable models, diagnostics and debug reports include WISP endpoint probes, WISP parser output, and WISP entity catalog rows. Version 1.3.28 includes detailed WISP status route candidates, the full WISP page, compact WISP endpoints, likely WISP station interface names such as `apcli0`, and relevant LuCI/AJAX routes discovered from the WISP page. If the router exposes a WISP public IP, the report shows that field in redacted form. This helps separate WISP uplink status from modem/cellular radio status on LTE/5G routers.
+
+For R700-style multi-WAN routers, diagnostics include load-balancing probes plus individual WAN alias probes for WAN1/WAN2/WAN3/WAN4. Version 1.3.28 probes individual WAN status pages even when the load-balancing summary is incomplete, so a report can show whether the router still exposes the missing WAN interface data.
 
 ## Reporting Issues
 

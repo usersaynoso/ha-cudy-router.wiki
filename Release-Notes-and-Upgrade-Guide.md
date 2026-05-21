@@ -1,12 +1,27 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.27.
+Last reviewed for version 1.3.28.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.27**.
+Current documented version: **1.3.28**.
+
+## Version 1.3.28
+
+This release fixes an R700 multi-WAN discovery issue that could show only WAN1 after an update or reload, and expands WISP diagnostics so LT300 V2-style routers can tell us exactly where they hide the public IP value next time. Routers do like a dramatic entrance.
+
+Users may notice:
+
+- R700 and similar multi-WAN routers now probe the individual WAN aliases directly instead of trusting the load-balancing summary as the only source of truth.
+- WAN2, WAN3, and WAN4 entities should be recreated when their individual status pages expose real WAN data, even if the load-balancing summary only reports WAN1.
+- Placeholder or duplicate WAN pages are still ignored, so inactive WAN slots should not grow new empty entities just because they have a protocol label.
+- WISP diagnostics now include likely station interface names such as `apcli0`, `wwan`, `wisp`, `wlan01`, and `wlan11`.
+- WISP diagnostics also capture relevant LuCI/AJAX routes discovered from the router's WISP page, then probe those discovered routes in the same report.
+- The WISP data change is diagnostic-only for now; it does not guess a public IP from modem/cellular data.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. R700 users should check the router device for WAN2/WAN3/WAN4 entities after restart. LT300 V2 WISP users who still miss **WISP public IP** should send a fresh diagnostics file from this version.
 
 ## Version 1.3.27
 
