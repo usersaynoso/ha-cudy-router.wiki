@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.28.
+Last reviewed for version 1.3.29.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.28**.
+Current documented version: **1.3.29**.
+
+## Version 1.3.29
+
+This release adds CPU and RAM usage sensors for Cudy firmware that exposes live load samples, including the R700 dashboard pattern where the browser fills in the numbers from an AJAX endpoint. The router was already doing the maths; Home Assistant just needed to ask the right page politely.
+
+Users may notice:
+
+- R700 and other routers that expose LuCI load samples can now show **CPU usage** and **RAM usage** sensors on the main router device.
+- The sensors are created only when the router returns real values, so models without this endpoint should not gain empty CPU/RAM entities.
+- The parser also understands rendered dashboard labels such as `CPU: 37.19% / MEM: 36.00%` for diagnostics and fixture coverage.
+- The public Cudy emulator catalog was checked during this release; the load endpoint was present for R700 and C200P at the time of testing.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. After restart, open the router device and look for **CPU usage** and **RAM usage** if your router web UI shows those values.
 
 ## Version 1.3.28
 

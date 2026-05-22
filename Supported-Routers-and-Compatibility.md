@@ -1,6 +1,6 @@
 # Supported Routers and Compatibility
 
-Last reviewed for version 1.3.28.
+Last reviewed for version 1.3.29.
 
 Only the **Cudy P5** has been tested on real hardware so far.
 
@@ -22,6 +22,10 @@ For a scan-friendly view, see [[Supported Model Matrix]].
 Mapped models have known model names and expected capability families. They may still expose different fields depending on firmware version, region, router mode, enabled services, or carrier features.
 
 Entity availability depends on the router model and firmware. Not every router exposes every page or field.
+
+## System Load Notes
+
+Version 1.3.29 reads live LuCI load samples from routers that expose them, including the R700 emulator. Those routers can show **CPU usage** and **RAM usage** sensors on the main router device. Routers that do not return live load samples keep those entities hidden.
 
 ## Multi-WAN Notes
 

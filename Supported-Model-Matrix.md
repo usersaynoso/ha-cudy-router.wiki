@@ -1,12 +1,12 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.28.
+Last reviewed for version 1.3.29.
 
 This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** has been tested on real hardware so far. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
 
 ## Feature Key
 
-- **Core:** system, WAN/LAN, Wi-Fi, traffic, and basic router status where exposed.
+- **Core:** system, CPU/RAM usage when live load samples are exposed, WAN/LAN, Wi-Fi, traffic, and basic router status where exposed.
 - **Cellular:** modem and mobile network status.
 - **SMS:** SMS entities and SMS panel where firmware exposes SMS pages.
 - **Mesh:** mesh node devices, mesh sensors, LED control, and reboot where exposed.
@@ -38,7 +38,7 @@ This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** h
 | LT300V3 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | IR02 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | IR04 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
-| R700 | Router | No | Core, Multi-WAN, VPN, Clients, Settings | Multi-WAN alias probing improved in 1.3.28; still needs real-hardware reports. |
+| R700 | Router | No | Core, Multi-WAN, VPN, Clients, Settings | CPU/RAM usage added from the emulator-backed load endpoint in 1.3.29; multi-WAN alias probing improved in 1.3.28; still needs real-hardware reports. |
 | WR11000 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
 | WR6500 | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |
 | WR3600H | Router | No | Core, VPN, Clients, Settings | Needs compatibility report. |

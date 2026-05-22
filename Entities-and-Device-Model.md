@@ -1,6 +1,6 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.25.
+Last reviewed for version 1.3.29.
 
 ## Contents
 
@@ -24,7 +24,7 @@ The integration is structured around three device classes.
 
 The main router device is the parent device for the integration. Router-wide sensors, configuration entities, reboot actions, and router-level diagnostics live here.
 
-Examples: modem and WAN status, traffic and SMS counters, DHCP and VPN sensors, Wi-Fi status sensors, writable router settings, main router LED control, and the reboot button.
+Examples: modem and WAN status, traffic and SMS counters, system CPU/RAM usage when reported, DHCP and VPN sensors, Wi-Fi status sensors, writable router settings, main router LED control, and the reboot button.
 
 ### Mesh Nodes
 
@@ -68,7 +68,7 @@ Current session traffic, Monthly traffic, Total traffic.
 
 ### System
 
-Uptime, Local time, Firmware version.
+Uptime, Local time, Firmware version, CPU usage, RAM usage.
 
 ### SMS
 

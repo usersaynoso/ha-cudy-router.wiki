@@ -1,6 +1,6 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.28.
+Last reviewed for version 1.3.29.
 
 Compatibility reports help improve support for router models that have not been tested on real hardware.
 
@@ -53,6 +53,7 @@ Mention whether these areas work, are missing, or look wrong:
 
 - WAN sensors, including whether R700-style WAN2/WAN3/WAN4 entities appear after version 1.3.28.
 - WAN connected time, public IP, WAN IP address, and upload/download totals if your router exposes them.
+- System sensors, including whether CPU usage and RAM usage appear when the router web UI shows those values.
 - Cellular or modem sensors.
 - VPN sensors.
 - WISP sensors, especially WISP status, SSID, public IP, protocol, signal, and whether the **WISP enabled** switch appears. If the router web UI shows **System Status > WISP**, mention whether the public IP appears on that page and include diagnostics so the detailed WISP status routes, likely WISP station interfaces, and discovered WISP page routes can be checked.
