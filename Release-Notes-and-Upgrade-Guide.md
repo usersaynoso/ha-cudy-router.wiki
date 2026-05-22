@@ -1,12 +1,26 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.29.
+Last reviewed for version 1.3.30.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.29**.
+Current documented version: **1.3.30**.
+
+## Version 1.3.30
+
+This release fixes WISP public IP detection for LT300-style firmware that loads the useful WISP table from a path-style LuCI route instead of the query-string routes the integration was already probing. In plain terms: the router had the address, but it put it behind the web UI's backstage door.
+
+Users may notice:
+
+- The **WISP public IP** sensor can now be populated from `admin/network/wireless/wds/status/detail/1/wisp`, the route used by the LT300 V3 emulator WISP page.
+- The integration probes that path-style WISP detail endpoint before the older query-string detail routes, so richer WISP status data wins when the router exposes it.
+- WISP diagnostics now include the WISP page shell and the path-style WISP config/status routes, which should make future reports clearer when the router UI loads values with JavaScript.
+- Diagnostic route discovery now understands emulator-prefixed LuCI URLs such as `/emulator/LT300V3/cgi-bin/luci/...` and normalizes them to router paths.
+- Existing modem/cellular entities, WISP enabled handling, R700 multi-WAN probing, and CPU/RAM sensors are unchanged.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. After restart, open the router device and check for **WISP public IP** if your router web UI shows that value under WISP or Host Network.
 
 ## Version 1.3.29
 

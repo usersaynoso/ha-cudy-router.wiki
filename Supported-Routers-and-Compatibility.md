@@ -1,6 +1,6 @@
 # Supported Routers and Compatibility
 
-Last reviewed for version 1.3.29.
+Last reviewed for version 1.3.30.
 
 Only the **Cudy P5** has been tested on real hardware so far.
 
@@ -45,7 +45,7 @@ Version 1.3.24 adds a separate WISP module for emulator-confirmed WISP-capable m
 
 WISP sensors describe the host-network uplink: status, SSID, BSSID, public IP, signal, quality, channel, channel width, protocol, and transmit power when the router exposes those values. The **WISP enabled** switch is created only when the router exposes the real writable enabled field.
 
-Version 1.3.26 also checks the full WISP status page used by LT300 V2 firmware when public IP, BSSID, channel, or channel width values are not present on the compact WISP status/data endpoints. Version 1.3.28 expands diagnostics with likely WISP station interface probes and discovered WISP page routes.
+Version 1.3.26 also checks the full WISP status page used by LT300 V2 firmware when public IP, BSSID, channel, or channel width values are not present on the compact WISP status/data endpoints. Version 1.3.28 expands diagnostics with likely WISP station interface probes and discovered WISP page routes. Version 1.3.30 adds the path-style WISP detail route used by the LT300 V3 emulator for **WISP public IP**.
 
 Cellular/modem entities can still appear on LTE/5G routers because they describe the cellular radio. Use the WISP status and protocol entities to confirm when WISP is the active primary uplink.
 
