@@ -1,12 +1,26 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.31.
+Last reviewed for version 1.3.32.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.31**.
+Current documented version: **1.3.32**.
+
+## Version 1.3.32
+
+This release follows up on LT500D signal parsing and diagnostics downloads. When the router exposes both an RSSI value and an icon class such as `icon-4g2`, **Signal strength** now follows the router's 0-4 bar icon instead of recalculating from RSSI. It also makes standard Home Assistant diagnostics use cached integration data so the download returns quickly. The router still gets to keep its tiny icon secrets; Home Assistant just reads them correctly now.
+
+Users may notice:
+
+- LT500D-style cellular pages that show `icon-4g2` should now report **Signal strength: 2**, even if the detailed page also has an RSSI value that would previously map to 4.
+- **Network type** remains the network generation, such as 4G.
+- Standard **Download diagnostics** no longer probes every live router endpoint, which should avoid long-running downloads that can fail as `401: Unauthorized` with some authentication/proxy setups.
+- The full live endpoint probe remains available through `cudy_router.generate_debug_report` when a maintainer asks for deeper router page details.
+- README, issue template, and troubleshooting docs now describe the split between quick standard diagnostics and the slower debug report action.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. After restart, check **Network type** and **Signal strength** on the router device.
 
 ## Version 1.3.31
 

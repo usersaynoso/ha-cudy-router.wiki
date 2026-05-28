@@ -1,6 +1,6 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.31.
+Last reviewed for version 1.3.32.
 
 Compatibility reports help improve support for router models that have not been tested on real hardware.
 
@@ -28,13 +28,13 @@ Please include:
 
 ## Attach Diagnostics
 
-Download diagnostics from **Settings > Devices & services > Cudy Router** using the three-dot menu on the affected integration entry. Keep the Home Assistant tab open while the file is created; on some routers this can take a few minutes. Avoid opening the diagnostics URL in a new tab because it can return `401: Unauthorized` before Home Assistant has finished preparing the file.
+Download diagnostics from **Settings > Devices & services > Cudy Router** using the three-dot menu on the affected integration entry. Keep the Home Assistant tab open and avoid opening the diagnostics URL in a new tab because it can return `401: Unauthorized`. Standard diagnostics use cached integration data so the download can return quickly.
 
 Attach the diagnostics file to the [bug report form](https://github.com/usersaynoso/ha-cudy-router/issues/new?template=bug_report.yml).
 
 ## Add A Debug Report
 
-Run `cudy_router.generate_debug_report` from Developer Tools.
+Run `cudy_router.generate_debug_report` from Developer Tools when a maintainer asks for live router endpoint probes. This report can take a few minutes on some routers.
 
 Use:
 
