@@ -1,12 +1,26 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.30.
+Last reviewed for version 1.3.31.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.30**.
+Current documented version: **1.3.31**.
+
+## Version 1.3.31
+
+This release fixes cellular signal parsing on LT500D-style firmware where the router hides the useful bar count inside an icon class such as `icon-4g2`. Home Assistant now reads that as **Network type: 4G** and **Signal strength: 2** instead of mixing the network generation into the signal value. Tiny icon classes: surprisingly opinionated.
+
+Users may notice:
+
+- The modem **Signal strength** sensor now uses the router's 0-4 bar value when the cellular status page exposes compact icon classes such as `icon-4g2`.
+- The modem network entity is now labelled **Network type** so it is clear that it reports the mobile network generation, such as 3G, 4G, or 5G.
+- The original rendered network text, such as `Movistar 4G`, is preserved in diagnostics attributes when available.
+- The bug report form, README, and troubleshooting docs now warn that Home Assistant diagnostics can take a few minutes to prepare on some routers.
+- The diagnostics instructions now advise starting the download from the Home Assistant menu and not opening the diagnostics URL in a new tab, because that can return `401: Unauthorized` before Home Assistant has finished preparing the file.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. After restart, LT500D and similar cellular-router users should check the router device for **Network type** and **Signal strength**.
 
 ## Version 1.3.30
 

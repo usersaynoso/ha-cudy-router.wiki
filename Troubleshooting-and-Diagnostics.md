@@ -1,6 +1,6 @@
 # Troubleshooting and Diagnostics
 
-Last reviewed for version 1.3.30.
+Last reviewed for version 1.3.31.
 
 For a step-by-step list of common problems, see [[Troubleshooting by Symptom]].
 
@@ -43,6 +43,8 @@ For R700-style multi-WAN routers, diagnostics include load-balancing probes plus
 Please use the [bug report form](https://github.com/usersaynoso/ha-cudy-router/issues/new?template=bug_report.yml) and attach the Home Assistant diagnostics file for the Cudy Router integration.
 
 To download diagnostics, open Home Assistant and go to **Settings > Devices & services > Cudy Router**, use the three-dot menu on the affected Cudy Router entry, then choose **Download diagnostics**.
+
+Keep the Home Assistant tab open while diagnostics are created. On some routers this can take a few minutes. Avoid opening the diagnostics download URL in a new tab, because it can return `401: Unauthorized` before Home Assistant has finished preparing the file.
 
 ## Runtime Notes
 

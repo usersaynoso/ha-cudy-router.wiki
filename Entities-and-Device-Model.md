@@ -1,6 +1,6 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.29.
+Last reviewed for version 1.3.31.
 
 ## Contents
 
@@ -48,7 +48,9 @@ Client devices can expose: IP address, connection type, signal, online time, int
 
 ### Modem / Cellular
 
-Network, Signal strength, SIM slot, Connected time, Cell information, RSRP, RSRQ, SINR, RSSI, Band, Public IP, WAN IP, IMEI, IMSI, ICCID, Mode, Bandwidth, Session upload, Session download.
+Network type, Signal strength, SIM slot, Connected time, Cell information, RSRP, RSRQ, SINR, RSSI, Band, Public IP, WAN IP, IMEI, IMSI, ICCID, Mode, Bandwidth, Session upload, Session download.
+
+On LT500D-style cellular status pages, Cudy may encode the network generation and signal bars together in an icon class such as `icon-4g2`. The integration reports that as **Network type: 4G** and **Signal strength: 2**.
 
 ### WAN
 

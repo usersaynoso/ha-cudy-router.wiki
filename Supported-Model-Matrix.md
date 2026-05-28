@@ -1,6 +1,6 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.30.
+Last reviewed for version 1.3.31.
 
 This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** has been tested on real hardware so far. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
 
@@ -27,6 +27,7 @@ This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** h
 | LT700V | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT700-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT500 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT500D | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | User report confirmed the cellular status page can encode network type and signal bars in classes such as `icon-4g2`; parsing improved in 1.3.31. |
 | LT500E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT500-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT400 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
