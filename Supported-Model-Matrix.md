@@ -1,8 +1,8 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.32.
+Last reviewed for version 1.3.33.
 
-This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** has been tested on real hardware so far. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
+This matrix is a scan-friendly view of known Cudy models. The **Cudy P5** and **Cudy P4** have been tested on real hardware. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
 
 ## Feature Key
 
@@ -20,7 +20,7 @@ This matrix is a scan-friendly view of known Cudy models. Only the **Cudy P5** h
 | --- | --- | --- | --- | --- |
 | P5 | 4G/5G router | Yes | Core, Cellular, SMS, Clients, Settings | Current real-hardware baseline. |
 | P2 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
-| P4 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings | Needs compatibility report. |
+| P4 | 4G/5G router | Yes | Core, Cellular, SMS, Clients, Settings | Real-hardware testing reported working in 1.3.33. |
 | LT15E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT18 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT700E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |

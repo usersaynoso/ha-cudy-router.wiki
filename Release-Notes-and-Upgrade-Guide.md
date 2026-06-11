@@ -1,12 +1,27 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.32.
+Last reviewed for version 1.3.33.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.32**.
+Current documented version: **1.3.33**.
+
+## Version 1.3.33
+
+This release improves the Cudy SMS panel for routers that support modem text messages. The compose box should now keep keyboard focus while Home Assistant sends normal UI updates, and selected inbox or outbox messages can be deleted from the router when the firmware exposes a message `cfg` id. The cursor can finally stop doing its disappearing act.
+
+Users may notice:
+
+- Typing in the SMS compose form should feel steadier because the panel no longer fully redraws on every Home Assistant state update.
+- Inbox and outbox message details now include a **Delete** button when the router provides the message id needed for deletion.
+- After a successful delete, the panel refreshes the mailbox and clears the selected message so the counts and list can catch up.
+- Multi-line message bodies keep rendering with line breaks in the detail view.
+- P4 real-hardware testing has been reported as working, so the compatibility documentation now lists P4 as tested.
+- The release includes extra tests for SMS deletion, websocket wiring, and the router LuCI delete request.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. After restart, open **Cudy SMS**, type in the compose form, and try deleting an old inbox or outbox message if your router shows one.
 
 ## Version 1.3.32
 

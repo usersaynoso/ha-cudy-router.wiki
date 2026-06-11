@@ -1,8 +1,8 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.32.
+Last reviewed for version 1.3.33.
 
-Compatibility reports help improve support for router models that have not been tested on real hardware.
+Compatibility reports help improve support for router models that have not been tested on real hardware. P4 real-hardware testing has been reported as working in version 1.3.33.
 
 Use this page when reporting a mapped-but-untested model, a new model, or firmware behavior that differs from the wiki.
 
