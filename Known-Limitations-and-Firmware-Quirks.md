@@ -1,6 +1,6 @@
 # Known Limitations and Firmware Quirks
 
-Last reviewed for version 1.3.22.
+Last reviewed for version 1.3.34.
 
 ## Entity Availability Varies
 
@@ -29,6 +29,8 @@ VPN protocol, tunnel IP, and connected-client count may come from different rout
 Some firmware versions expose only part of that data.
 
 When the router settings page exposes the selected VPN protocol, the integration prefers the matching protocol-specific status page and ignores inactive protocol pages for the main VPN status. Generic VPN pages may still be used when the active protocol page does not expose a connected-client count.
+
+When VPN is disabled in the router settings, version 1.3.34 keeps the configured protocol label and reports zero VPN clients without polling every VPN status page. This avoids unnecessary optional endpoint requests on routers that have no active VPN session.
 
 ## SMS Requires SMS-Capable Firmware
 

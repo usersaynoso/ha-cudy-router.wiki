@@ -1,6 +1,6 @@
 # Troubleshooting By Symptom
 
-Last reviewed for version 1.3.30.
+Last reviewed for version 1.3.34.
 
 For short answers to common questions, see [[FAQ]]. If you are testing an unverified router model, see [[Router Compatibility Reports]].
 
@@ -62,6 +62,12 @@ For WR3000S-style WAN detail pages, version 1.3.22 can expose connected time, pu
 For VPN routers, protocol, tunnel IP, and client count can come from different pages. If one of those values still looks wrong after version 1.3.21, include the debug report with HTML so the returned VPN page layout can be checked.
 
 If the router model is not tested on real hardware yet, include a compatibility report with your issue.
+
+## Entities Stop Updating Until Reload
+
+The integration publishes one combined refresh snapshot. If one router endpoint is very slow or times out, all entities can appear stale because Home Assistant keeps the previous successful snapshot.
+
+Version 1.3.34 skips VPN status page polling when the router settings say VPN is disabled. It also logs slow router requests after 10 seconds. If this symptom continues, enable debug logging for `custom_components.cudy_router`, wait for the next missed refresh, and include any **Slow router request** warnings in the issue. The warning names the LuCI path and redacts common client identifiers.
 
 ## WISP Is The Primary WAN But Cellular Entities Still Show
 

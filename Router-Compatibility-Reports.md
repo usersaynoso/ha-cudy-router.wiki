@@ -1,8 +1,8 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.33.
+Last reviewed for version 1.3.34.
 
-Compatibility reports help improve support for router models that have not been tested on real hardware. P4 real-hardware testing has been reported as working in version 1.3.33.
+Compatibility reports help improve support for router models that have not been tested on real hardware. P4 real-hardware testing has been reported as working in version 1.3.33. WR11000 V1.0 diagnostics have been reported with firmware 2.2.25 DE and M3600 mesh nodes; version 1.3.34 needs follow-up confirmation for the reported refresh-freeze symptom.
 
 Use this page when reporting a mapped-but-untested model, a new model, or firmware behavior that differs from the wiki.
 

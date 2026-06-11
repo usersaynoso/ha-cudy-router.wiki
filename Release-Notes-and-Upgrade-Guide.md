@@ -1,12 +1,27 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.33.
+Last reviewed for version 1.3.34.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.33**.
+Current documented version: **1.3.34**.
+
+## Version 1.3.34
+
+This release improves refresh reliability and diagnostics for routers where one slow optional LuCI endpoint can make the whole integration look stuck. When VPN is disabled in the router settings, the integration now stops after reading the VPN configuration instead of probing every VPN status page anyway. It also logs slow router requests with redacted endpoint details, so future reports can point to the exact page that is holding things up. Fewer mystery pauses, more useful breadcrumbs.
+
+Users may notice:
+
+- Routers with VPN disabled should avoid unnecessary VPN status polling during each refresh.
+- The VPN protocol sensor can still show the selected configured protocol, while the VPN client count reports `0` when VPN is disabled.
+- If a router request takes more than 10 seconds, Home Assistant logs now include a warning naming the LuCI path that was slow.
+- Slow-request log messages redact common client identifiers such as MAC address, client id, hostname, and SMS cfg values.
+- This was investigated after a WR11000 report where entities appeared to stop updating until the integration was reloaded. The change reduces one plausible source of refresh stalls and makes any remaining stall easier to identify, but it does not claim every WR11000 freeze is fixed without follow-up logs.
+- The release includes tests for disabled-VPN collection and redacted slow-request logging.
+
+No configuration changes are required. Update through HACS or replace the custom component manually, then restart Home Assistant. If entities still appear frozen, enable debug logging for `custom_components.cudy_router` and check for **Slow router request** warnings before reloading the integration.
 
 ## Version 1.3.33
 
