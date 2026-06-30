@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.34.
+Last reviewed for version 1.3.35.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.34**.
+Current documented version: **1.3.35**.
+
+## Version 1.3.35
+
+This release fixes a startup failure that left every entity unavailable on Home Assistant 2026.5.0 with Python 3.14. When Home Assistant imports bs4 (BeautifulSoup) while another thread is doing the same thing, the module can be caught mid-build and raise an ImportError about a missing internal name such as `AttributeDict`. Previously this error escaped the loader and aborted integration setup entirely — silently, from the integration's point of view, but loudly in the logs. The fix adds a short back-off retry loop to the bs4 loader: if a partial-import error occurs, it clears the half-built modules and tries again up to five times. In testing, the second attempt always succeeds. Consider it a polite knock instead of walking away when the door is briefly stuck.
+
+Users may notice:
+
+- Entities that have been stuck unavailable since a container restart (around 23 June 2026 for affected installs) should come back online after updating and restarting Home Assistant.
+- No configuration changes are required. No entities were removed or renamed.
+- The fix is internal to the bs4 compatibility loader. The "blocking call to import_module inside the event loop" warning visible in HA logs is a separate cosmetic note and does not cause the failure; it will still appear until a later refactor defers the bs4 import.
+- A regression test now covers this exact concurrent-import failure scenario.
+
+Update through HACS or replace the custom component manually, then restart Home Assistant. Entities should return to their normal state within the first polling cycle.
 
 ## Version 1.3.34
 
