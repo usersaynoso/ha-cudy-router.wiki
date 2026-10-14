@@ -1,12 +1,31 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.35.
+Last reviewed for version 1.3.36.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.35**.
+Current documented version: **1.3.36**.
+
+## Version 1.3.36
+
+This is a big clean-up release. Newer Cudy firmware that changed how the login works (WR3000S, WR3600H, WR11000 and friends) can now sign in, the mesh node Reboot button actually reboots the node, 5G-NSA and 3G connections are reported correctly, and a handful of smaller bugs from your reports are fixed. Think of it as a spring clean, except the dust was mostly in the login screen.
+
+Users may notice:
+
+
+- **Newer firmware can log in again.** Routers on firmware such as 2.5.30 and 2.5.34 use a new challenge-based login. The integration now supports it and still falls back to the older methods, so existing setups carry on as before. If you could not add your router because the password was "wrong", try again.
+- **Mesh node Reboot button now works.** It previously did nothing and still said it was fine. It now sends the same request the router's own web page does, and logs an error if the router does not confirm it.
+- **Client sensors for devices that connect later.** With "Automatically add connected devices" on, a phone or TV box that joins after Home Assistant has started now gets its sensors without a restart. New per-client **Client upload** and **Client download** rate sensors (in Mbit/s) are included. Switches and device trackers keep their own behaviour.
+- **Client entities survive a failed refresh.** If the router's device list comes back empty (for example after a network outage), existing client sensors and switches are kept instead of deleted. Entities for clients that joined while the router was unreachable come back as sensors without a reload; their switches still need a reload.
+- **Correct network type.** A 5G-NSA connection (for example "EE 5G-NSA" on a P5) was shown as 4G, and a 3G connection was shown as 4G on the LT500D. The integration now reads the name in the router's own "Network Type" text. Signal bars are unchanged.
+- **Per-device VPN, internet and DNS filter switches now take effect straight away.** Previously the setting changed in the router but the routing only changed after pressing Apply in the router's web page. The integration now presses Apply for you.
+- **WISP scan and connect (new, for supported models).** New entities: a **WISP scan** button, a **WISP network** picker, a **WISP password** field and a **WISP connect** button. The password field is write-only: its value is never shown in the entity state or recorded history.
+- **Home Assistant 2027.6 readiness.** The device tracker no longer uses a deprecated import, which removes the warning in the Home Assistant log.
+- **Installation check fix.** The beautifulsoup4 requirement is now a minimum version so it follows the version Home Assistant ships.
+
+Update through HACS (or replace the files manually) and restart Home Assistant. No settings change and nothing is renamed. The new per-client rate sensors and WISP entities appear automatically where supported; if you do not want the per-client rates in your history, exclude `sensor.*_client_upload` and `sensor.*_client_download` in the recorder.
 
 ## Version 1.3.35
 

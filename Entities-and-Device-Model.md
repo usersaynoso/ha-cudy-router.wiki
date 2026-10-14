@@ -1,6 +1,6 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.32.
+Last reviewed for version 1.3.36.
 
 ## Contents
 
@@ -36,7 +36,7 @@ Mesh node devices can expose: node name, model, MAC, IP, firmware, hardware, sta
 
 Connected clients can also be exposed as separate Home Assistant devices under the main router.
 
-Client devices can expose: IP address, connection type, signal, online time, internet access switch, DNS filter switch, and VPN switch.
+Client devices can expose: IP address, connection type, signal, online time, client upload rate, client download rate, internet access switch, DNS filter switch, and VPN switch.
 
 ## Entity Categories
 
@@ -102,7 +102,7 @@ Device count, LAN ARP entries, WiFi 2.4G clients, WiFi 5G clients, Wired clients
 
 ### Connected Client Detail Sensors
 
-When client devices are enabled, each matched connected client can expose: IP address, Connection type, Signal, Online time.
+When client devices are enabled, each matched connected client can expose: IP address, Connection type, Signal, Online time, Client upload, Client download (Mbit/s). With automatic adding on, clients that connect after Home Assistant starts get these sensors on the next refresh.
 
 ### Mesh Node Sensors
 
@@ -133,7 +133,8 @@ Settings like the SIM slot can be changed directly from Home Assistant, for exam
 ## Buttons
 
 - Main router reboot.
-- Mesh node reboot per node.
+- Mesh node reboot per node (sends the router's own reboot form and logs an error if the router does not confirm it).
+- WISP scan and WISP connect on WISP-capable models. Use them with the **WISP network** select and the write-only **WISP password** text entity (the password is never shown in the entity state).
 
 ## What the Integration Reads
 

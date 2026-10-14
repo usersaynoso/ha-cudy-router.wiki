@@ -1,6 +1,6 @@
 # Troubleshooting By Symptom
 
-Last reviewed for version 1.3.34.
+Last reviewed for version 1.3.36.
 
 For short answers to common questions, see [[FAQ]]. If you are testing an unverified router model, see [[Router Compatibility Reports]].
 
@@ -23,6 +23,7 @@ See [[Known Limitations and Firmware Quirks]] for common reasons a router may ex
 2. Confirm the username and password work in the router web UI.
 3. Confirm Home Assistant can reach the router over the local network.
 4. Try entering the host as an IP address without `http://` or `https://`; the integration probes the working scheme.
+5. If the router shows "Invalid authentication" although the password works in the web UI, check the firmware. Firmware such as 2.5.30 (WR3600H, WR3000S) and 2.5.34 (WR11000) uses a challenge-based login that version 1.3.36 supports; update the integration and try again.
 
 ## Too Many Client Devices
 
