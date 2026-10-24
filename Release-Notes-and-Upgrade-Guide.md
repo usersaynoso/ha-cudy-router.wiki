@@ -1,12 +1,21 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.37.
+Last reviewed for version 1.3.38.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.37**.
+Current documented version: **1.3.38**.
+
+## Version 1.3.38
+
+This follow-up makes the main router **Reboot** button finish the same sequence that the Cudy portal uses on firmware which returns the reboot page directly rather than redirecting it. The router was answering “yes” in its own dialect; the integration now understands both accents.
+
+Users may notice:
+
+- The reboot action now continues to the router's reboot and apply endpoints whether the initial request returns HTTP 200 or the usual HTTP 302 redirect.
+- No configuration, entity IDs, or service names change. Update through HACS (or replace the files manually), then restart Home Assistant to load the update.
 
 ## Version 1.3.37
 
