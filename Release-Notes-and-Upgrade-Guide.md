@@ -1,12 +1,22 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.36.
+Last reviewed for version 1.3.37.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.36**.
+Current documented version: **1.3.37**.
+
+## Version 1.3.37
+
+The main router **Reboot** button now uses the same restart sequence as the Cudy web portal, so it should genuinely restart compatible routers instead of submitting a harmless-looking form. At last, the button has been taught the difference between “reboot” and “politely waving at the router”.
+
+Users may notice:
+
+- The main-router **Reboot** button and `cudy_router.reboot_router` service send the router's empty multipart reboot action, then follow the portal's reboot and apply pages.
+- A reboot is reported as started only after the router returns the expected redirect. The router can become unavailable immediately afterwards; that is normal while it restarts.
+- No configuration, entity IDs, or service names change. Update through HACS (or replace the files manually), then restart Home Assistant to load the new integration code.
 
 ## Version 1.3.36
 

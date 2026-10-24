@@ -1,6 +1,6 @@
 # Services and Example Calls
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.37.
 
 ## Contents
 
@@ -15,7 +15,7 @@ Last reviewed for version 1.3.20.
 
 ## `cudy_router.reboot_router`
 
-Reboots the router.
+Reboots the router using the same action as its Cudy web portal. Home Assistant reports that the reboot has started once the router accepts the action; it may then be briefly unavailable while it restarts.
 
 Optional fields: `entry_id`.
 
