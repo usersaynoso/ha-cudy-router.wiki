@@ -1,12 +1,22 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.38.
+Last reviewed for version 1.3.39.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.38**.
+Current documented version: **1.3.39**.
+
+## Version 1.3.39
+
+The SMS panel now works on routers whose web interface is set to German (and, thanks to a fallback, other languages too) instead of showing "Unknown error". The README also gained screenshots of the setup dialog, options, device pages, SMS panel and diagnostics download. Your router can now read its own mail in any language, which is more than most of us manage.
+
+Users may notice:
+
+- SMS inbox and outbox counts are read correctly on German routers (`Posteingang` / `Postausgang`), and message headers using `Von` / `An` are understood.
+- On other languages, the counts are picked up by their position on the SMS status page rather than by English labels.
+- No configuration, entity IDs, or service names change. Update through HACS (or replace the files manually), then restart Home Assistant to load the update.
 
 ## Version 1.3.38
 

@@ -1,6 +1,6 @@
 # SMS Panel
 
-Last reviewed for version 1.3.33.
+Last reviewed for version 1.3.39.
 
 SMS-capable routers expose an admin-only sidebar panel at `/cudy-router-sms`.
 
