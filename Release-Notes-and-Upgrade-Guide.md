@@ -1,12 +1,24 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.39.
+Last reviewed for version 1.3.40.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.39**.
+Current documented version: **1.3.40**.
+
+## Version 1.3.40
+
+Device trackers stop showing their name twice on Home Assistant 2026.11 and later, the integration gains a French translation contributed by the community, and mesh LED switches now really change the lights on routers whose firmware was upgraded in place. Your router can now turn its lights off and say "bonsoir" while doing it.
+
+Users may notice:
+
+- **Device trackers (Home Assistant 2026.11+):** trackers take the client device's name instead of adding their own, so new trackers get IDs such as `device_tracker.laptop` rather than `device_tracker.laptop_laptop`. Home Assistant 2026.11 switches new trackers off by default; Cudy Router trackers stay on because they only exist for devices you chose to track. Existing trackers keep their current names and enabled state.
+- **French:** setup, options, services and mesh entity names are available in French when Home Assistant's language is French.
+- **Mesh LED control:** main-router and mesh-node LED switches use the router's per-device LED Control page, which works on firmware upgraded in place (tested on WR3000S 2.5.41 / 2.5.30). If that page is missing, the older LED method is used automatically.
+- The main-router **LED** switch now appears on every mesh-capable router, even when the router does not report its LED state. In that case the switch shows the last setting you picked and starts as "on" after a Home Assistant restart.
+- No configuration or service names change. Update through HACS (or replace the files manually), then restart Home Assistant to load the update.
 
 ## Version 1.3.39
 

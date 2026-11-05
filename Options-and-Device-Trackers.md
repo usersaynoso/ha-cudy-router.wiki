@@ -1,6 +1,6 @@
 # Options and Device Trackers
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.40.
 
 The integration supports opt-in `device_tracker` entities for connected clients.
 
@@ -55,6 +55,12 @@ When enabled, the integration creates `device_tracker` entities for every curren
 A picker of connected clients that should always keep a `device_tracker` entity.
 
 Selected trackers persist across reloads and report `not_home` when the client is offline. When automatic connected-device discovery is turned off, this picker shows the manual connected devices selected in the previous step, or all live connected clients when no manual connected devices are selected.
+
+## Tracker Names and Home Assistant 2026.11
+
+From version 1.3.40, each tracker belongs to its client device and uses the device's name rather than a name of its own. On Home Assistant 2026.11 and later this avoids doubled entity IDs such as `device_tracker.laptop_laptop`; new trackers are named like `device_tracker.laptop`. Rename the client device to rename its tracker.
+
+Home Assistant 2026.11 also disables new device trackers by default. Cudy Router trackers stay enabled, because they are only created for devices you chose to track (individually or through the automatic option). Existing trackers keep their current names and enabled state.
 
 ## Update Interval
 
