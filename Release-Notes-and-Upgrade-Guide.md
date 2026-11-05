@@ -1,12 +1,28 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.40.
+Last reviewed for version 1.3.41.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.40**.
+Current documented version: **1.3.41**.
+
+## Version 1.3.41
+
+You can now see how many devices are on your guest Wi-Fi, so "nobody's home" automations can hold off while visitors are around. Turn on **Track guest Wi-Fi clients** in the options to get a guest count and a **Guests present** sensor, and it works even when guests join through a mesh unit. **Total clients** also stops undercounting, so the sensor finally agrees with the router about how full the house is.
+
+Users may notice:
+
+- **Guest Wi-Fi tracking (optional, off by default):** a **Guest network clients** sensor counts devices on the guest network and lists each guest's name, IP and MAC address as attributes. A **Guests present** occupancy binary sensor is on while at least one guest is connected.
+- **Mesh guests are counted:** guests joined through a mesh unit appear as "Mesh" on the router, so they are recognised by their guest network address (outside the main LAN range).
+- **Departed guests clear sooner:** the router keeps guests in its device list for around ten minutes after they leave. A guest only counts while it is also in the router's ARP table, so the count usually drops within a few minutes.
+- **Guest Wi-Fi switched off:** the count shows 0 and the `guest_network_enabled` attribute is `false`, so automations do not break on an unavailable sensor.
+- **Total clients** now uses the router's own total, so devices on mesh units and the guest network are included.
+- Client counts that are really 0 now show 0 instead of unknown.
+- A **WiFi 6G clients** sensor appears on routers that report a 6 GHz band.
+- Phones and watches often join the guest network together, so one visitor can count as two devices.
+- Update through HACS (or replace the files manually), then **restart** Home Assistant. A restart is needed because this release adds the `binary_sensor` platform.
 
 ## Version 1.3.40
 

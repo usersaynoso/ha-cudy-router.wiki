@@ -1,18 +1,19 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.36.
+Last reviewed for version 1.3.41.
 
 ## Contents
 
 - [Device Classes](#device-classes)
 - [Entity Categories](#entity-categories)
 - [Sensors](#sensors)
+- [Binary Sensors](#binary-sensors)
 - [Switches](#switches)
 - [Selects](#selects)
 - [Buttons](#buttons)
 - [What the Integration Reads](#what-the-integration-reads)
 
-The integration creates entities on these Home Assistant platforms: `sensor`, `switch`, `select`, `button`, and `device_tracker`.
+The integration creates entities on these Home Assistant platforms: `sensor`, `binary_sensor`, `switch`, `select`, `button`, `text`, and `device_tracker`.
 
 Entity availability depends on the router model and firmware. Not every router exposes every page or field.
 
@@ -98,7 +99,7 @@ Load balancing WAN1, Load balancing WAN2, Load balancing WAN3, Load balancing WA
 
 ### Connected Device Summary
 
-Device count, LAN ARP entries, WiFi 2.4G clients, WiFi 5G clients, Wired clients, Total clients, Top downloader speed, Top downloader MAC, Top downloader hostname, Top uploader speed, Top uploader MAC, Top uploader hostname, Total download speed, Total upload speed, Mesh devices connected.
+Device count, LAN ARP entries, WiFi 2.4G clients, WiFi 5G clients, WiFi 6G clients (routers with a 6 GHz band), Wired clients, Total clients, Guest network clients (when **Track guest Wi-Fi clients** is on), Top downloader speed, Top downloader MAC, Top downloader hostname, Top uploader speed, Top uploader MAC, Top uploader hostname, Total download speed, Total upload speed, Mesh devices connected.
 
 ### Connected Client Detail Sensors
 
@@ -107,6 +108,10 @@ When client devices are enabled, each matched connected client can expose: IP ad
 ### Mesh Node Sensors
 
 Each mesh node can expose: Name, Model, MAC address, Firmware, Status, IP address, Connected devices, Hardware, Backhaul.
+
+## Binary Sensors
+
+**Guests present** (occupancy) is created on the main router when **Track guest Wi-Fi clients** is on. It is on while **Guest network clients** is above 0. See [[Options and Device Trackers]].
 
 ## Switches
 

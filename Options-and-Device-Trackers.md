@@ -1,6 +1,6 @@
 # Options and Device Trackers
 
-Last reviewed for version 1.3.40.
+Last reviewed for version 1.3.41.
 
 The integration supports opt-in `device_tracker` entities for connected clients.
 
@@ -61,6 +61,23 @@ Selected trackers persist across reloads and report `not_home` when the client i
 From version 1.3.40, each tracker belongs to its client device and uses the device's name rather than a name of its own. On Home Assistant 2026.11 and later this avoids doubled entity IDs such as `device_tracker.laptop_laptop`; new trackers are named like `device_tracker.laptop`. Rename the client device to rename its tracker.
 
 Home Assistant 2026.11 also disables new device trackers by default. Cudy Router trackers stay enabled, because they are only created for devices you chose to track (individually or through the automatic option). Existing trackers keep their current names and enabled state.
+
+## Track Guest Wi-Fi Clients
+
+Disabled by default.
+
+When enabled, the main router device gets:
+
+- **Guest network clients:** the number of devices on the router's guest Wi-Fi. Attributes list each guest's hostname, IP, MAC address and connection type, plus `guest_network_enabled` and `stale_entries_ignored`.
+- **Guests present:** an occupancy binary sensor that is on while at least one guest is connected.
+
+How guests are recognised:
+
+- A device counts as a guest when the router labels its connection as a guest network, or when its IP address is outside the main LAN range. Guests joined through a mesh unit are labelled "Mesh", so the address is what identifies them.
+- The router keeps departed guests in its device list for around ten minutes. When the router's ARP table can be read, a guest must also appear there, so the count usually drops within a few minutes of a guest leaving. `stale_entries_ignored` shows how many listed guests were skipped for this reason.
+- When guest Wi-Fi is switched off, the count is 0 and `guest_network_enabled` is `false`.
+
+This option only adds the guest count. It does not change how client devices, live client entities or trackers are created. Turning it off removes both guest entities.
 
 ## Update Interval
 

@@ -1,6 +1,6 @@
 # Common Automations
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.41.
 
 ## Contents
 
@@ -8,6 +8,7 @@ Last reviewed for version 1.3.20.
 - [Notify When WAN Status Changes](#notify-when-wan-status-changes)
 - [Restart The 5G Connection After An Outage](#restart-the-5g-connection-after-an-outage)
 - [Reboot The Router On A Schedule](#reboot-the-router-on-a-schedule)
+- [Skip Away Mode While Guests Are Home](#skip-away-mode-while-guests-are-home)
 - [Alert When VPN Client Count Changes](#alert-when-vpn-client-count-changes)
 - [Use A Specific Router In Multi-Router Setups](#use-a-specific-router-in-multi-router-setups)
 - [Generate A Debug Report](#generate-a-debug-report)
@@ -105,6 +106,29 @@ action:
   - service: cudy_router.reboot_router
     data:
       entry_id: "abcd1234"
+mode: single
+```
+
+## Skip Away Mode While Guests Are Home
+
+Needs **Track guest Wi-Fi clients** turned on. The `for` delay stops a guest's phone briefly dropping off Wi-Fi from switching away mode on.
+
+```yaml
+alias: Away mode when nobody is home
+trigger:
+  - platform: state
+    entity_id: zone.home
+    to: "0"
+condition:
+  - condition: state
+    entity_id: binary_sensor.main_router_guests_present
+    state: "off"
+    for:
+      minutes: 5
+action:
+  - service: script.turn_on
+    target:
+      entity_id: script.away_mode
 mode: single
 ```
 
