@@ -1,12 +1,23 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.41.
+Last reviewed for version 1.3.42.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.41**.
+Current documented version: **1.3.42**.
+
+## Version 1.3.42
+
+A maintenance release so the integration keeps working on Home Assistant 2026.11 and later. Home Assistant 2026.11 logs warnings when an integration uses some older ways of reading and linking devices, and those older ways stop working in 2027 (between 2027.8 and 2027.10). This release switches to the new ones, so nothing you use changes and your log stays quiet. Think of it as servicing the boiler before winter rather than after it gives up.
+
+Users may notice:
+
+- **No Cudy Router deprecation warnings** in the Home Assistant log on 2026.11. Before this release, a normal start-up could log up to five of them (mentioning `via_device`, `device_registry.devices` or `DeviceEntry.config_entries`).
+- **Connected devices and mesh units stay grouped under the router** on the Devices page, exactly as before. The router device is now registered as the integration starts, and its child devices are linked to it by device ID.
+- **Older Home Assistant versions keep working.** Before Home Assistant 2026.8 the integration automatically uses the older linking method.
+- No configuration, entity or service names change. Update through the Home Assistant Marketplace (HACS before 2026.11) or replace the files manually, then **restart** Home Assistant.
 
 ## Version 1.3.41
 
