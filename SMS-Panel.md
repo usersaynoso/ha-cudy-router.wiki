@@ -1,6 +1,6 @@
 # SMS Panel
 
-Last reviewed for version 1.3.39.
+Last reviewed for version 1.3.43.
 
 SMS-capable routers expose an admin-only sidebar panel at `/cudy-router-sms`.
 
@@ -20,7 +20,7 @@ The device page still keeps `SMS inbox`, `SMS outbox`, and `SMS unread` as stand
 
 ## Related Service
 
-Use `cudy_router.send_sms` to send an SMS through the router modem from Home Assistant automations or Developer Tools.
+Use `cudy_router.send_sms` to send an SMS through the router modem from Home Assistant automations or Developer Tools. Since 1.3.43, `cudy_router.get_sms` and `cudy_router.delete_sms` read and delete messages from automations, and the `cudy_router_sms_received` event fires for each new inbox message. See [[Services and Example Calls]].
 
 ## Related Pages
 

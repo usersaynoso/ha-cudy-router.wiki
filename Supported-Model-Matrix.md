@@ -1,8 +1,10 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.40.
+Last reviewed for version 1.3.43.
 
 This matrix is a scan-friendly view of known Cudy models. The **Cudy P5** and **Cudy P4** have been tested on real hardware. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
+
+Version 1.3.43 adds support for SMS firmware that saves a message before sending it in a second step (reported on an LT450 EU V1.0 with firmware 1.15.30, awaiting confirmation). The new SMS automation actions and received event were tested by a contributor on an LT700.
 
 ## Feature Key
 

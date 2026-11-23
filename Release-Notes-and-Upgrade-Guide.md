@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.42.
+Last reviewed for version 1.3.43.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.42**.
+Current documented version: **1.3.43**.
+
+## Version 1.3.43
+
+This release fixes text messages getting stuck on the Cudy LT450, adds new SMS tools for automations, and tidies up one French word. If you have an LT450 and messages sent from Home Assistant were sitting in the router's Outbox without ever arriving, they should now actually go. Turns out the router was very good at writing letters and very bad at posting them.
+
+Users may notice:
+
+- **SMS sending on the LT450 (and similar firmware) now delivers.** Some firmware, such as the LT450 on 1.15.x, saves a message first and sends it in a second step. Home Assistant now completes that second step the same way the router's own web page does. Routers that already sent messages fine behave exactly as before, and the second step is never repeated, so you won't get double texts.
+- **New Get SMS action** (`cudy_router.get_sms`) returns messages with their full text for automations, from the inbox, outbox or both, optionally unread only.
+- **New Delete SMS action** (`cudy_router.delete_sms`) deletes one or more messages by the message ID Get SMS returns.
+- **New `cudy_router_sms_received` event** fires once for every new inbox message, with the sender, text and time. Messages already in the inbox when Home Assistant starts are not reported.
+- **French:** the mesh LED switch now reads "DEL", the French term for an LED.
+- No configuration, entity or existing service names change. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant. LT450 owners: please send a test SMS and report on GitHub whether it arrives.
 
 ## Version 1.3.42
 

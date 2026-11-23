@@ -1,6 +1,6 @@
 # Services and Example Calls
 
-Last reviewed for version 1.3.38.
+Last reviewed for version 1.3.43.
 
 ## Contents
 
@@ -8,6 +8,9 @@ Last reviewed for version 1.3.38.
 - [`cudy_router.restart_5g_connection`](#cudy_routerrestart_5g_connection)
 - [`cudy_router.switch_5g_band`](#cudy_routerswitch_5g_band)
 - [`cudy_router.send_sms`](#cudy_routersend_sms)
+- [`cudy_router.get_sms`](#cudy_routerget_sms)
+- [`cudy_router.delete_sms`](#cudy_routerdelete_sms)
+- [SMS received event](#sms-received-event)
 - [`cudy_router.send_at_command`](#cudy_routersend_at_command)
 - [`cudy_router.generate_debug_report`](#cudy_routergenerate_debug_report)
 - [Example Service Calls](#example-service-calls)
@@ -39,6 +42,26 @@ Sends an SMS through the router's modem.
 
 Fields: `phone_number` (required), `message` (required), `entry_id` (optional).
 
+Since 1.3.43 this also works on firmware that saves a message before sending it in a second step, such as the LT450 on 1.15.x.
+
+## `cudy_router.get_sms`
+
+Returns SMS messages with their full text as a response, for use in automations and scripts.
+
+Fields: `folder` (optional: `inbox`, `outbox` or `all`, default `inbox`), `unread_only` (optional, default `false`), `entry_id` (optional).
+
+Each returned message includes `cfg` (the message ID), `phone`, `text`, `timestamp`, `received_at`, `folder` and `read`.
+
+## `cudy_router.delete_sms`
+
+Deletes one or more SMS messages by their `cfg` ID, as returned by `get_sms` or the SMS received event.
+
+Fields: `cfg` (required, one ID or a list), `entry_id` (optional).
+
+## SMS Received Event
+
+SMS-capable routers fire a `cudy_router_sms_received` event once for every new inbox message, with `entry_id`, `cfg`, `phone`, `text`, `timestamp` and `received_at`. Messages already in the inbox when Home Assistant starts are not reported. New messages are noticed on the next poll after the router's message counts change.
+
 ## `cudy_router.send_at_command`
 
 Sends a raw AT command to the modem and logs the result.
@@ -67,6 +90,27 @@ service: cudy_router.send_sms
 data:
   phone_number: "+441234567890"
   message: "Hello from Home Assistant"
+```
+
+```yaml
+service: cudy_router.get_sms
+data:
+  folder: inbox
+  unread_only: true
+response_variable: sms
+```
+
+```yaml
+trigger:
+  - platform: event
+    event_type: cudy_router_sms_received
+action:
+  - service: notify.notify
+    data:
+      message: "SMS from {{ trigger.event.data.phone }}: {{ trigger.event.data.text }}"
+  - service: cudy_router.delete_sms
+    data:
+      cfg: "{{ trigger.event.data.cfg }}"
 ```
 
 ```yaml
