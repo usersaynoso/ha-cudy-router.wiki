@@ -1,8 +1,10 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.43.
+Last reviewed for version 1.3.44.
 
-This matrix is a scan-friendly view of known Cudy models. The **Cudy P5** and **Cudy P4** have been tested on real hardware. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
+This matrix is a scan-friendly view of known Cudy models. The **Cudy P5**, **Cudy P4** and **Cudy LT700** have been tested on real hardware. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
+
+Version 1.3.44 lists the **Cudy LT700** (V1.0, firmware 2.4.21) as tested on real hardware with a 4G SIM, covering the cellular and Wi-Fi sensors, mesh devices, and sending, reading and deleting SMS.
 
 Version 1.3.43 adds support for SMS firmware that saves a message before sending it in a second step (reported on an LT450 EU V1.0 with firmware 1.15.30, awaiting confirmation). The new SMS automation actions and received event were tested by a contributor on an LT700.
 
@@ -25,6 +27,7 @@ Version 1.3.43 adds support for SMS firmware that saves a message before sending
 | P4 | 4G/5G router | Yes | Core, Cellular, SMS, Clients, Settings | Real-hardware testing reported working in 1.3.33. |
 | LT15E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT18 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
+| LT700 | 4G/5G router | Yes | Core, Cellular, SMS, Mesh, Clients, Settings | V1.0 on firmware 2.4.21 reported working in 1.3.44 with a 4G SIM: cellular, Wi-Fi, mesh devices and SMS send/read/delete. |
 | LT700E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT700V | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | LT700-Outdoor | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |

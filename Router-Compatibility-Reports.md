@@ -1,8 +1,8 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.43.
+Last reviewed for version 1.3.44.
 
-Compatibility reports help improve support for router models that have not been tested on real hardware. P4 real-hardware testing has been reported as working in version 1.3.33. WR11000 V1.0 diagnostics have been reported with firmware 2.2.25 DE and M3600 mesh nodes; version 1.3.34 needs follow-up confirmation for the reported refresh-freeze symptom.
+Compatibility reports help improve support for router models that have not been tested on real hardware. P4 real-hardware testing has been reported as working in version 1.3.33. LT700 V1.0 on firmware 2.4.21 has been reported working with a 4G SIM in version 1.3.44, including cellular and Wi-Fi sensors, mesh devices and SMS. WR11000 V1.0 diagnostics have been reported with firmware 2.2.25 DE and M3600 mesh nodes; version 1.3.34 needs follow-up confirmation for the reported refresh-freeze symptom.
 
 Version 1.3.36 adds the challenge-based login used by newer firmware (WR3000S 2.5.30 confirmed on hardware; WR3600H 2.5.30 and WR11000 2.5.34 awaiting confirmation) and fixes the network type for 5G-NSA (Cudy P5) and 3G (LT500D) connections.
 

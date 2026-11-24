@@ -1,12 +1,22 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.43.
+Last reviewed for version 1.3.44.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.43**.
+Current documented version: **1.3.44**.
+
+## Version 1.3.44
+
+The integration now speaks European Portuguese, and the Cudy LT700 joins the short list of routers tested on real hardware. Both come from community contributor JorgeS15, who has clearly had a busy week. Obrigado.
+
+Users may notice:
+
+- **European Portuguese translation.** If your Home Assistant language is Portuguese, the setup screens, options, actions (including the SMS ones) and mesh entity names now appear in Portuguese.
+- **Cudy LT700 tested on real hardware.** The LT700 (V1.0, firmware 2.4.21) has been tested with a 4G SIM, covering the cellular and Wi-Fi sensors, mesh devices, and sending, reading and deleting SMS.
+- No behaviour, configuration, entity or service names change. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant to pick up the new language.
 
 ## Version 1.3.43
 

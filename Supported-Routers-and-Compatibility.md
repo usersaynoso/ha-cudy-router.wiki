@@ -1,15 +1,15 @@
 # Supported Routers and Compatibility
 
-Last reviewed for version 1.3.30.
+Last reviewed for version 1.3.44.
 
-Only the **Cudy P5** has been tested on real hardware so far.
+The **Cudy P5**, **Cudy P4** and **Cudy LT700** (V1.0, firmware 2.4.21) have been tested on real hardware.
 
 The integration includes an explicit model capability map so unsupported module families stay hidden instead of showing dead or non-functional entities. Unknown Cudy models fall back to best-effort dynamic detection.
 
 The following devices are mapped but have **not** been tested on real hardware yet:
 
 - **Routers:** WR11000, WR6500, WR3600H, TR3000, TR1200, WR3000E, WR3000EV2, WR3000, WR3000V2, WR3000S, WR3000P, WR1500, WR1300, WR1300V4.0, WR1300E, WR1300EV2, WR1300S, WR1200, WR1200E, WR300, WR300S, R700
-- **4G/5G routers:** P2, P4, P5, LT15E, LT18, LT700E, LT700V, LT700-Outdoor, LT500, LT500E, LT500-Outdoor, LT400, LT400E, LT400V, LT400-Outdoor, LT300, LT300V2, LT300V3, IR02, IR04
+- **4G/5G routers:** P2, LT15E, LT18, LT700E, LT700V, LT700-Outdoor, LT500, LT500E, LT500-Outdoor, LT400, LT400E, LT400V, LT400-Outdoor, LT300, LT300V2, LT300V3, IR02, IR04
 - **Mesh Wi-Fi:** M11000, M3000, M3000S, M1800, M1500, M1300, M1200, X6
 - **Extenders:** RE3600, RE3000, RE1800, RE1500, RE1200, RE1200-Outdoor
 
