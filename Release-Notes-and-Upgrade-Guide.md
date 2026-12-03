@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.44.
+Last reviewed for version 1.3.45.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.44**.
+Current documented version: **1.3.45**.
+
+## Version 1.3.45
+
+Two fixes that make the integration a better house guest. Home Assistant no longer freezes for a second or two every time the router is read, and a router that simply cannot be reached is no longer reported as a wrong password. Nobody likes being told their password is wrong when the real problem is that nobody answered the door.
+
+Users may notice:
+
+- **No more brief freezes on each refresh.** Reading the router's pages used to run on Home Assistant's main loop, which could stall the interface, automations and dashboards for up to two seconds per refresh on slower machines. That work now happens in the background. Contributed by MrTomRocker.
+- **Refreshes no longer stack up when the router hangs.** If the router stops responding, a new refresh now waits for the previous one to finish instead of starting alongside it. You may see "Previous refresh of the router is still running" in the log while the router recovers.
+- **"Failed to connect" instead of "Invalid authentication"** when setup cannot reach the router at all, for example after moving Home Assistant to new hardware or a different network.
+- **A clear log line for every failed login.** The Home Assistant log now says whether the router could not be reached, answered without a Cudy login page, or refused the username and password.
+- **No reauthentication prompt for an unreachable router.** If the router cannot be reached when Home Assistant starts, the integration now retries on its own instead of asking you to re-enter credentials.
+- No configuration, entity or service names change. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant.
 
 ## Version 1.3.44
 
