@@ -1,6 +1,6 @@
 # Troubleshooting By Symptom
 
-Last reviewed for version 1.3.45.
+Last reviewed for version 1.3.46.
 
 For short answers to common questions, see [[FAQ]]. If you are testing an unverified router model, see [[Router Compatibility Reports]].
 
@@ -25,6 +25,16 @@ See [[Known Limitations and Firmware Quirks]] for common reasons a router may ex
 4. Try entering the host as an IP address without `http://` or `https://`; the integration probes the working scheme.
 5. If the router shows "Invalid authentication" although the password works in the web UI, check the firmware. Firmware such as 2.5.30 (WR3600H, WR3000S) and 2.5.34 (WR11000) uses a challenge-based login that version 1.3.36 supports; update the integration and try again.
 6. From version 1.3.45, a router that does not answer at all shows **Failed to connect** instead of **Invalid authentication**, and the log says which it was. Check the Home Assistant log for a `cudy_router` warning before changing the password.
+
+## People Lose Their Device Trackers After A Restart
+
+If you have more than one Cudy router set up and a Person shows **unknown** after a restart, with its device tracker list empty, update to version 1.3.46 or later. Before that version, one router's startup tidy-up could remove trackers belonging to another router, and Home Assistant does not restore the Person links on its own.
+
+After updating, re-add the trackers once under **Settings > People**. They now stay put across restarts.
+
+## Extender Shows Unavailable Client Count Or Keeps Retrying Setup
+
+On an RE1800 in repeater mode, versions before 1.3.46 could read the connected-devices page twice and retry setup. Update to 1.3.46 or later.
 
 ## Too Many Client Devices
 

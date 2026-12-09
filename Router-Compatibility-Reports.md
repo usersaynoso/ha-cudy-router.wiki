@@ -1,6 +1,6 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.44.
+Last reviewed for version 1.3.46.
 
 Compatibility reports help improve support for router models that have not been tested on real hardware. P4 real-hardware testing has been reported as working in version 1.3.33. LT700 V1.0 on firmware 2.4.21 has been reported working with a 4G SIM in version 1.3.44, including cellular and Wi-Fi sensors, mesh devices and SMS. WR11000 V1.0 diagnostics have been reported with firmware 2.2.25 DE and M3600 mesh nodes; version 1.3.34 needs follow-up confirmation for the reported refresh-freeze symptom.
 
@@ -9,6 +9,8 @@ Version 1.3.36 adds the challenge-based login used by newer firmware (WR3000S 2.
 Version 1.3.40 switches mesh LED control to the router's per-device LED Control page (confirmed on a WR3000S mesh with firmware 2.5.41 / 2.5.30, including firmware upgraded in place) and falls back to the older LED method when that page is missing. If LED switches on another mesh model stop changing the lights after updating, please report it with the model, firmware and diagnostics.
 
 Version 1.3.43 fixes SMS messages staying in the Outbox on firmware that sends in two steps (reported on an LT450 EU V1.0, firmware 1.15.30; awaiting confirmation). If SMS sending from Home Assistant stops working, or a message arrives twice, after updating, please report it with the model, firmware and diagnostics.
+
+Version 1.3.46 fixes the RE1800's connected-devices page being read twice in repeater mode (confirmed by a contributor on real hardware), and stops one Cudy router's tidy-up removing device trackers that belong to another Cudy router entry (reported with an R700 V1.0 on firmware 2.5.4 and an M1500 V1.0 on firmware 2.3.13). If client counts, Wi-Fi band or the top uploader/downloader sensors look wrong on an RE1800 or other extender, please report it with the model, firmware and diagnostics.
 
 Use this page when reporting a mapped-but-untested model, a new model, or firmware behavior that differs from the wiki.
 

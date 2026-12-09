@@ -1,12 +1,24 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.45.
+Last reviewed for version 1.3.46.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.45**.
+Current documented version: **1.3.46**.
+
+## Version 1.3.46
+
+Two fixes: Cudy RE1800 repeaters now set up properly and count each connected device once, and people running more than one Cudy router should stop finding their phones unlinked from their Person after a restart. Presence-based heating can go back to heating the house rather than an empty one.
+
+Users may notice:
+
+- **RE1800 repeaters set up normally again.** The RE1800's connected-devices page was being read twice, which invented a phantom device with no speeds and made setup retry. Each device is now counted once and shows its Wi-Fi band (for example "5G WiFi"). Contributed by Pench0, who confirmed the fix on a real RE1800.
+- **Top uploader/downloader sensors cope with missing speeds.** A device whose speed the router doesn't report no longer breaks them. A device genuinely sitting at 0 Mbps still counts.
+- **Person links survive restarts with more than one Cudy router.** With two or more Cudy routers set up (for example an R700 and an M1500 mesh point), one router's startup tidy-up could remove the other router's device trackers, and Home Assistant Person entities lost their links to them. Each router now only tidies up its own trackers, sensors and switches. Reported and diagnosed by zaneimik.
+- **One-off action:** if a Person lost its device trackers before you updated, re-add them once under **Settings > People**. They now stay put across restarts.
+- No configuration, entity or service names change. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant.
 
 ## Version 1.3.45
 

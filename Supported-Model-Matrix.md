@@ -1,8 +1,10 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.44.
+Last reviewed for version 1.3.46.
 
 This matrix is a scan-friendly view of known Cudy models. The **Cudy P5**, **Cudy P4** and **Cudy LT700** have been tested on real hardware. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
+
+Version 1.3.46 fixes the connected-devices list on the **Cudy RE1800** in repeater mode; a contributor confirmed the fix on real hardware, but no full compatibility report has been filed yet.
 
 Version 1.3.44 lists the **Cudy LT700** (V1.0, firmware 2.4.21) as tested on real hardware with a 4G SIM, covering the cellular and Wi-Fi sensors, mesh devices, and sending, reading and deleting SMS.
 
@@ -76,7 +78,7 @@ Version 1.3.43 adds support for SMS firmware that saves a message before sending
 | X6 | Mesh Wi-Fi | No | Core, Mesh, Clients, Settings, WISP | Needs compatibility report. |
 | RE3600 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
 | RE3000 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
-| RE1800 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
+| RE1800 | Extender | No | Core, Clients, WISP | Client list fixed in 1.3.46 (confirmed on hardware in repeater mode). Needs full compatibility report. |
 | RE1500 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
 | RE1200 | Extender | No | Core, Clients, WISP | Needs compatibility report. |
 | RE1200-Outdoor | Extender | No | Core, Clients, WISP | Needs compatibility report. |
