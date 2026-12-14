@@ -1,6 +1,6 @@
 # Options and Device Trackers
 
-Last reviewed for version 1.3.41.
+Last reviewed for version 1.3.47.
 
 The integration supports opt-in `device_tracker` entities for connected clients.
 
@@ -82,6 +82,52 @@ This option only adds the guest count. It does not change how client devices, li
 ## Update Interval
 
 Controls how often the router is polled for new data. The default is **60 seconds**. Accepted range is 15 to 3600 seconds, in steps of 5.
+
+## Strict HTTPS
+
+Disabled by default. Added in 1.3.47 and also offered on the setup screen.
+
+When enabled, the integration only ever talks to the router over HTTPS:
+
+- It does not fall back to plain HTTP when HTTPS fails.
+- It refuses to follow the router if the router redirects it from an HTTPS page to a plain HTTP one, so nothing is sent unencrypted.
+- A router address saved as `http://...` is used as `https://...`.
+
+Turn on HTTPS (or **HTTPS Only**, where the firmware offers it) in the router's web interface first. If the router does not answer over HTTPS, the form shows "The router did not answer over HTTPS" and nothing is saved.
+
+## HTTPS Certificate Fingerprint (SHA-256)
+
+Empty by default. Added in 1.3.47 and also offered on the setup screen.
+
+Cudy routers use self-signed certificates, so Home Assistant cannot check them the way a browser checks a website. Entering the router's certificate fingerprint pins that one certificate: every connection checks it during the HTTPS handshake, before the password, login cookie or any request is sent, and refuses to continue if it does not match. This works with or without **Strict HTTPS**, but turning both on is the strongest setting.
+
+To find the fingerprint:
+
+- In a browser, open the router's web page over HTTPS, view the certificate details and copy the **SHA-256** fingerprint.
+- Or, from a computer on the same network, run `openssl s_client -connect 192.168.10.1:443 </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha256` (use your router's address).
+
+The field accepts the fingerprint with or without colons, in either case, or pasted straight from openssl's `sha256 Fingerprint=...` output. It is saved as `AB:CD:...`.
+
+When you save, the integration connects with the new fingerprint first. If the router presents a different certificate, the form shows the fingerprint the router presented. Only use that value if it matches what your browser shows for the router.
+
+After a firmware update or a new certificate, the fingerprint no longer matches:
+
+- Entities become unavailable and the Home Assistant log names both the saved and the presented fingerprint. Nothing is sent to the router.
+- After a restart, the integration card shows the same message and keeps retrying.
+- Check the new fingerprint, enter it under **Configure**, and the integration reconnects by itself.
+
+Clear the field to turn the check off.
+
+## Mesh Node On Device Trackers
+
+Added in 1.3.47. On a Cudy mesh, each connected client's `device_tracker` shows which mesh unit it is connected to:
+
+- `mesh_node`: the name of the unit, for example `Living Room`. Clients on the main unit show the main unit's mesh name, or the router model when it has none.
+- `mesh_node_mac`: the MAC address of the satellite. Not set for the main unit.
+
+Each mesh unit's **Connected devices** sensor also lists the clients that unit reports in a `clients` attribute (MAC address, hostname and IP for each).
+
+If a satellite's device list cannot be read on a refresh (for example while it reboots), clients that might be on it get no `mesh_node` for that refresh rather than being shown on the wrong unit. A tracker for a client that is not connected has no `mesh_node`. See [[Dashboard Examples]] for a per-unit dashboard card.
 
 ## Client Device Behavior
 

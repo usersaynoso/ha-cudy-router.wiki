@@ -1,6 +1,6 @@
 # Privacy and Security
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.47.
 
 ## Local Polling
 
@@ -16,9 +16,14 @@ If the router password changes, Home Assistant will ask you to reauthenticate th
 
 ## HTTPS Certificates
 
-SSL certificate verification is disabled because Cudy routers commonly use self-signed certificates.
+The integration prefers HTTPS. By default it accepts the router's self-signed certificate without checking it, and falls back to plain HTTP if HTTPS does not answer. This avoids false connection failures on routers fresh out of the box, but it means the integration trusts whatever answers at the address you configured.
 
-This avoids false connection failures on local router HTTPS pages, but it means the integration trusts the local router endpoint you configure.
+From version 1.3.47 you can tighten this with two optional settings, on the setup screen and under **Configure**:
+
+- **Strict HTTPS:** never use plain HTTP, and never follow a redirect from HTTPS to HTTP.
+- **HTTPS certificate fingerprint (SHA-256):** pin the router's certificate. Each connection is checked during the HTTPS handshake, so a different certificate is refused before the password or login cookie is sent.
+
+Cudy routers do not let you import your own certificate, and different units present different certificates, so the fingerprint is set per router. Update it after a firmware update that replaces the certificate. See [[Options and Device Trackers]] for how to find the fingerprint and what happens when it changes.
 
 ## SMS
 

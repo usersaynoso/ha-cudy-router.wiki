@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.46.
+Last reviewed for version 1.3.47.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.46**.
+Current documented version: **1.3.47**.
+
+## Version 1.3.47
+
+Two optional security settings for the router connection, and mesh owners can now see which unit each device is connected to. You can tell Home Assistant to only ever talk to your router over HTTPS, and to check the router's certificate before it sends your password: the networking equivalent of checking the courier's ID before handing over the parcel.
+
+Users may notice:
+
+- **Strict HTTPS (optional, off by default).** When turned on, Home Assistant only talks to the router over HTTPS. It never falls back to plain HTTP, and it refuses to follow the router if the router tries to send it to a plain HTTP page. Turn on HTTPS in the router's own web page first. Requested by scareaga69 in issue #53.
+- **Certificate fingerprint check (optional, off by default).** Cudy routers use their own self-signed certificates, which Home Assistant previously accepted without question. You can now enter the router's SHA-256 certificate fingerprint. Home Assistant checks it before sending anything and refuses to connect if it does not match. When it does not match, the error shows the fingerprint the router actually presented, so you can compare it with the one your browser shows. If a firmware update changes the certificate, the integration stops connecting and says why in the log; enter the new fingerprint under **Configure** and it carries on by itself.
+- Both settings are on the setup screen and under **Settings > Devices & Services > Cudy Router > Configure**. The integration tests the connection with the new settings before saving them, so a typing mistake shows straight away rather than taking the integration offline. See [[Options and Device Trackers]] for how to find the fingerprint.
+- **Which mesh unit is each device on?** On a Cudy mesh, device trackers now carry a `mesh_node` attribute with the name of the unit the device is connected to, plus `mesh_node_mac` for a satellite. Each mesh unit's **Connected devices** sensor lists its devices in a `clients` attribute, which makes per-room dashboards possible (see [[Dashboard Examples]]). If a mesh unit's device list cannot be read, devices are left without a unit rather than shown on the wrong one. Requested by vail34 in issue #54.
+- **Mesh owners, please report back.** The mesh unit feature was built without a sample of the M3000's device-list page. If `mesh_node` does not appear on your trackers, run the `cudy_router.generate_debug_report` action and attach the report to issue #54. Debug reports now include each mesh unit's status and device-list pages, with MAC addresses, IP addresses and names redacted.
+- No existing configuration, entity or service names change, and both security settings start switched off, so nothing changes until you turn them on. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant.
 
 ## Version 1.3.46
 
@@ -145,7 +158,7 @@ Update through HACS (or replace the files manually) and restart Home Assistant. 
 
 ## Version 1.3.35
 
-This release fixes a startup failure that left every entity unavailable on Home Assistant 2026.5.0 with Python 3.14. When Home Assistant imports bs4 (BeautifulSoup) while another thread is doing the same thing, the module can be caught mid-build and raise an ImportError about a missing internal name such as `AttributeDict`. Previously this error escaped the loader and aborted integration setup entirely — silently, from the integration's point of view, but loudly in the logs. The fix adds a short back-off retry loop to the bs4 loader: if a partial-import error occurs, it clears the half-built modules and tries again up to five times. In testing, the second attempt always succeeds. Consider it a polite knock instead of walking away when the door is briefly stuck.
+This release fixes a startup failure that left every entity unavailable on Home Assistant 2026.5.0 with Python 3.14. When Home Assistant imports bs4 (BeautifulSoup) while another thread is doing the same thing, the module can be caught mid-build and raise an ImportError about a missing internal name such as `AttributeDict`. Previously this error escaped the loader and aborted integration setup entirely: silently, from the integration's point of view, but loudly in the logs. The fix adds a short back-off retry loop to the bs4 loader: if a partial-import error occurs, it clears the half-built modules and tries again up to five times. In testing, the second attempt always succeeds. Consider it a polite knock instead of walking away when the door is briefly stuck.
 
 Users may notice:
 

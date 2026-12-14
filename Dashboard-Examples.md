@@ -1,6 +1,6 @@
 # Dashboard Examples
 
-Last reviewed for version 1.3.20.
+Last reviewed for version 1.3.47.
 
 ## Contents
 
@@ -8,6 +8,7 @@ Last reviewed for version 1.3.20.
 - [SMS Counts](#sms-counts)
 - [Connected Client Monitoring](#connected-client-monitoring)
 - [Mesh Status](#mesh-status)
+- [Devices Per Mesh Unit](#devices-per-mesh-unit)
 - [Quick Action Buttons](#quick-action-buttons)
 - [Service Button Example](#service-button-example)
 
@@ -75,6 +76,36 @@ entities:
     name: Backhaul
   - entity: switch.cudy_mesh_node_led
     name: Node LED
+```
+
+## Devices Per Mesh Unit
+
+From version 1.3.47, device trackers carry a `mesh_node` attribute naming the mesh unit each client is connected to. This Markdown card groups your tracked devices by unit:
+
+```yaml
+type: markdown
+title: Devices by mesh unit
+content: |
+  {%- set trackers = states.device_tracker
+     | selectattr('attributes.mesh_node', 'defined') | list %}
+  {%- for node in trackers | map(attribute='attributes.mesh_node') | unique | sort %}
+
+  **{{ node }}**
+  {% for tracker in trackers | selectattr('attributes.mesh_node', 'eq', node) %}
+  - {{ tracker.name }}{{ ' (away)' if tracker.state != 'home' }}
+  {%- endfor %}
+  {%- endfor %}
+```
+
+To list everything a single unit reports, including clients without a tracker, read the `clients` attribute of that unit's **Connected devices** sensor:
+
+```yaml
+type: markdown
+title: Living Room unit
+content: |
+  {%- for client in state_attr('sensor.mesh_living_room_connected_devices', 'clients') or [] %}
+  - {{ client.hostname or client.mac }} {{ client.ip or '' }}
+  {%- endfor %}
 ```
 
 ## Quick Action Buttons

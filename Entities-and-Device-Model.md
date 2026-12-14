@@ -1,6 +1,6 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.41.
+Last reviewed for version 1.3.47.
 
 ## Contents
 
@@ -31,7 +31,7 @@ Examples: modem and WAN status, traffic and SMS counters, system CPU/RAM usage w
 
 Each detected mesh satellite is exposed as its own Home Assistant device under the main router.
 
-Mesh node devices can expose: node name, model, MAC, IP, firmware, hardware, status, backhaul, connected-device count, a per-node LED switch, and a per-node reboot button.
+Mesh node devices can expose: node name, model, MAC, IP, firmware, hardware, status, backhaul, connected-device count, a per-node LED switch, and a per-node reboot button. From version 1.3.47 the connected-device count sensor lists the unit's clients in a `clients` attribute, and client device trackers show their unit as `mesh_node` (see [[Options and Device Trackers]]).
 
 ### Connected Client Devices
 
