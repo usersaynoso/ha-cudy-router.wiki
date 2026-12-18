@@ -1,6 +1,6 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.47.
+Last reviewed for version 1.3.48.
 
 ## Contents
 
@@ -11,9 +11,10 @@ Last reviewed for version 1.3.47.
 - [Switches](#switches)
 - [Selects](#selects)
 - [Buttons](#buttons)
+- [Firmware Update](#firmware-update)
 - [What the Integration Reads](#what-the-integration-reads)
 
-The integration creates entities on these Home Assistant platforms: `sensor`, `binary_sensor`, `switch`, `select`, `button`, `text`, and `device_tracker`.
+The integration creates entities on these Home Assistant platforms: `sensor`, `binary_sensor`, `switch`, `select`, `button`, `text`, `update`, and `device_tracker`.
 
 Entity availability depends on the router model and firmware. Not every router exposes every page or field.
 
@@ -141,9 +142,18 @@ Settings like the SIM slot can be changed directly from Home Assistant, for exam
 - Mesh node reboot per node (sends the router's own reboot form and logs an error if the router does not confirm it).
 - WISP scan and WISP connect on WISP-capable models. Use them with the **WISP network** select and the write-only **WISP password** text entity (the password is never shown in the entity state).
 
+## Firmware Update
+
+**Firmware** (an `update` entity) appears on the main router for models with the router's own Firmware page (auto-update settings). It shows the installed firmware version and turns on when the router's online check finds newer firmware.
+
+- About twice a day, the integration asks the router to run its own **Check for update**, the same as pressing that button on the router's Firmware page. The check only asks Cudy's server; nothing is downloaded or installed.
+- When a check fails (for example the router cannot reach Cudy), the entity keeps showing the installed version and the latest version stays unknown until the next check.
+- The entity is read-only: install updates from the router's own web page. The entity links straight to it.
+- On a Cudy P5 that is up to date the router says "The current version is the latest.", and the entity shows **Up to date**. The router's wording for an available update has not been seen on a real router yet, so any other message counts as an update, with the version taken from the message where there is one. If the entity gets this wrong on your router, see [[Known Limitations and Firmware Quirks]].
+
 ## What the Integration Reads
 
-Depending on the detected router model and available pages, the integration reads and parses data from: modem/cellular status, connected device lists, system status, data-usage pages, SMS status, Wi-Fi status, WISP status and configuration pages, LAN status, VPN status, DHCP status, WAN status, cellular configuration, wireless configuration, VPN configuration, auto-update configuration, and mesh status.
+Depending on the detected router model and available pages, the integration reads and parses data from: modem/cellular status, connected device lists, system status, data-usage pages, SMS status, Wi-Fi status, WISP status and configuration pages, LAN status, VPN status, DHCP status, WAN status, cellular configuration, wireless configuration, VPN configuration, auto-update configuration, the router's online firmware check, and mesh status.
 
 ## Related Pages
 

@@ -1,12 +1,25 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.47.
+Last reviewed for version 1.3.48.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.47**.
+Current documented version: **1.3.48**.
+
+## Version 1.3.48
+
+Home Assistant can now tell you when your Cudy router has new firmware waiting, so you no longer have to log in to the router to find out. A new **Firmware** update entity sits on the router's device and turns on when the router's own update check finds something newer: one less reason to visit a web page last redesigned when Wi-Fi 5 was exciting.
+
+Users may notice:
+
+- **New Firmware update entity.** It shows the installed firmware version and appears in **Settings > Updates** when newer firmware is available. Requested by vothar in issue #55.
+- **How it checks.** About twice a day the integration presses the router's own **Check for update** button for you. That only asks Cudy's server whether there is anything new; nothing is downloaded or installed.
+- **Installing stays on the router.** The entity is read-only and links to the router's Firmware page. A firmware install that goes wrong cannot be undone from Home Assistant, so it is left to the router's own page.
+- **Help wanted.** The "up to date" message was confirmed on a real Cudy P5, but nobody had an update waiting while this was built, so the "update available" message is untested. If the entity misbehaves when an update arrives, run the `cudy_router.generate_debug_report` action before installing the update and attach the report to issue #55. Debug reports now include the result of the router's update check.
+- Routers that offer automatic updates may install new firmware overnight before Home Assistant sees it. To be told first, turn **Auto update** off (on the router or with the integration's **Auto update** switch).
+- No existing configuration, entity or service names change. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant.
 
 ## Version 1.3.47
 

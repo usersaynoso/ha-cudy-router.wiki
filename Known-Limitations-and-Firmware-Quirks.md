@@ -1,6 +1,6 @@
 # Known Limitations and Firmware Quirks
 
-Last reviewed for version 1.3.34.
+Last reviewed for version 1.3.48.
 
 ## Entity Availability Varies
 
@@ -55,6 +55,12 @@ AT commands can expose sensitive details or change modem behavior. Use them only
 Entities may become temporarily unavailable when the router is busy, rebooting, changing modem state, or returning a different page layout.
 
 If the value stays wrong after the router is stable, collect diagnostics and a debug report.
+
+## Firmware Update Detection Is Partly Untested
+
+The **Firmware** update entity reads the message the router shows after its own **Check for update**. The "up to date" message ("The current version is the latest.") was confirmed on a Cudy P5. The message for an available update has not been seen on a real router yet, so the integration treats any other message as an update and takes the version from it where it can. If the entity shows an update that is not there, or misses one, run the `cudy_router.generate_debug_report` action before installing the update and attach the report to issue #55.
+
+Routers with **Auto update** turned on may install new firmware overnight before Home Assistant notices it.
 
 ## Related Pages
 
