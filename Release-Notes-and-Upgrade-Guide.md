@@ -1,12 +1,27 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.48.
+Last reviewed for version 1.3.49.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.48**.
+Current documented version: **1.3.49**.
+
+## Version 1.3.49
+
+You can now choose which LTE and 5G frequency bands your Cudy router's modem is allowed to use, straight from Home Assistant, and change them in automations. Ideal for anyone who has spent an evening logging in to the router to untick B20 and then forgotten why.
+
+Users may notice:
+
+- **A switch for every band.** On 4G/5G routers whose cellular settings page has a band picker, the router device gets one switch per band it offers, such as **LTE band B8** and **5G band N78**. They are added disabled, because a router can offer around 30; turn on the ones you want from the router device's entity list. Requested by JeepNL in issue #56. See [[Entities and Device Model]].
+- **Change several bands in one go** with the new `cudy_router.set_cellular_bands` action: `enable: [B8, N78]`, `disable: [B20]`, or exact `lte_bands` / `nr5g_bands` lists. See [[Services and Example Calls]] and [[Common Automations]].
+- **The mobile connection restarts after each change**, for about 15 to 25 seconds, exactly as when you press Save & Apply on the router's own page. Use the action to change many bands with a single restart. Nothing is saved if the bands are already as asked.
+- **Your other cellular settings are untouched**, the last band in each list cannot be switched off, and bands the router does not offer are refused.
+- **5G bands cover both 5G SA and NSA.** The switches show the *allowed* bands; the existing **Band** sensor still shows the ones in use.
+- Tested on a real Cudy P5. Other cellular models get the switches only if their settings page has the same band checkboxes; please report how it goes (see [[Router Compatibility Reports]]).
+- **Feature request form.** The project's GitHub page now has a feature request form alongside the bug report form.
+- No existing configuration, entity or service names change. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant.
 
 ## Version 1.3.48
 

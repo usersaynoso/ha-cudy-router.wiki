@@ -1,8 +1,10 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.46.
+Last reviewed for version 1.3.49.
 
 This matrix is a scan-friendly view of known Cudy models. The **Cudy P5**, **Cudy P4** and **Cudy LT700** have been tested on real hardware. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
+
+Version 1.3.49 adds LTE and 5G band selection (switches and the `cudy_router.set_cellular_bands` action). It was tested on a real **Cudy P5**, and the requester's P5 V1.1 on firmware 2.4.27 shows the same band picker. Other cellular models get band switches only if their settings page has the same band picker; reports from other models are welcome.
 
 Version 1.3.46 fixes the connected-devices list on the **Cudy RE1800** in repeater mode; a contributor confirmed the fix on real hardware, but no full compatibility report has been filed yet.
 
@@ -24,7 +26,7 @@ Version 1.3.43 adds support for SMS firmware that saves a message before sending
 
 | Model | Family | Real hardware tested | Expected feature families | Notes |
 | --- | --- | --- | --- | --- |
-| P5 | 4G/5G router | Yes | Core, Cellular, SMS, Clients, Settings | Current real-hardware baseline. |
+| P5 | 4G/5G router | Yes | Core, Cellular, SMS, Clients, Settings | Current real-hardware baseline. LTE/5G band selection tested in 1.3.49. |
 | P2 | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |
 | P4 | 4G/5G router | Yes | Core, Cellular, SMS, Clients, Settings | Real-hardware testing reported working in 1.3.33. |
 | LT15E | 4G/5G router | No | Core, Cellular, SMS, Clients, Settings, WISP | Needs compatibility report. |

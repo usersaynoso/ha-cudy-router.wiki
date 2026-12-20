@@ -1,6 +1,6 @@
 # Common Automations
 
-Last reviewed for version 1.3.41.
+Last reviewed for version 1.3.49.
 
 ## Contents
 
@@ -8,6 +8,7 @@ Last reviewed for version 1.3.41.
 - [Notify When WAN Status Changes](#notify-when-wan-status-changes)
 - [Restart The 5G Connection After An Outage](#restart-the-5g-connection-after-an-outage)
 - [Reboot The Router On A Schedule](#reboot-the-router-on-a-schedule)
+- [Change Cellular Bands On A Schedule](#change-cellular-bands-on-a-schedule)
 - [Skip Away Mode While Guests Are Home](#skip-away-mode-while-guests-are-home)
 - [Alert When VPN Client Count Changes](#alert-when-vpn-client-count-changes)
 - [Use A Specific Router In Multi-Router Setups](#use-a-specific-router-in-multi-router-setups)
@@ -58,6 +59,38 @@ trigger:
 action:
   - service: cudy_router.restart_5g_connection
     data: {}
+mode: single
+```
+
+## Change Cellular Bands On A Schedule
+
+From version 1.3.49. This example blocks 5G band N78 overnight and allows it again in the morning. Both changes go through the router's own Save & Apply, and each one restarts the mobile connection for about 15 to 25 seconds, so pick quiet times.
+
+```yaml
+alias: Cudy bands by time of day
+trigger:
+  - platform: time
+    at: "23:00:00"
+    id: night
+  - platform: time
+    at: "07:00:00"
+    id: morning
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: night
+        sequence:
+          - service: cudy_router.set_cellular_bands
+            data:
+              disable: [N78]
+      - conditions:
+          - condition: trigger
+            id: morning
+        sequence:
+          - service: cudy_router.set_cellular_bands
+            data:
+              enable: [N78]
 mode: single
 ```
 

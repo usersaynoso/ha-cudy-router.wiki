@@ -1,6 +1,6 @@
 # Entities and Device Model
 
-Last reviewed for version 1.3.48.
+Last reviewed for version 1.3.49.
 
 ## Contents
 
@@ -121,6 +121,18 @@ Each mesh node can expose: Name, Model, MAC address, Firmware, Status, IP addres
 Cellular enabled, Data roaming, Smart Connect, WiFi 2.4G enabled, WiFi 5G enabled, WiFi 2.4G hidden network, WiFi 5G hidden network, WiFi 2.4G separate clients, WiFi 5G separate clients, VPN enabled, VPN site-to-site, Auto update, WISP enabled, LED.
 
 The WISP enabled switch appears only when the router exposes the safe writable WISP enabled field.
+
+### Cellular Band Switches
+
+Added in 1.3.49. On 4G/5G routers whose cellular settings page has a band picker, the router device gets one switch per band the router offers, such as **LTE band B8** and **5G band N78**. A switch is on while the modem is allowed to use that band. Routers without 4G/5G, or whose firmware has no band picker, get none.
+
+They are disabled by default, because a router can offer around 30 bands. Enable the ones you want from the router device's entity list (under **Configuration**).
+
+- Each change uses the router's own **Save & Apply** and restarts the mobile connection for about 15 to 25 seconds. To change several bands with a single restart, use `cudy_router.set_cellular_bands` (see [[Services and Example Calls]]).
+- The last allowed band in each list cannot be switched off; the switch shows an error instead.
+- The 5G switches cover both 5G SA and 5G NSA, as the router's own page does.
+- These show the *allowed* bands. The bands in use right now are shown by the **Band** sensor.
+- If a firmware update stops offering a band, its switch is removed.
 
 ### Mesh Node Switches
 

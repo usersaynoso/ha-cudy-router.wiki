@@ -1,6 +1,6 @@
 # Router Compatibility Reports
 
-Last reviewed for version 1.3.46.
+Last reviewed for version 1.3.49.
 
 Compatibility reports help improve support for router models that have not been tested on real hardware. P4 real-hardware testing has been reported as working in version 1.3.33. LT700 V1.0 on firmware 2.4.21 has been reported working with a 4G SIM in version 1.3.44, including cellular and Wi-Fi sensors, mesh devices and SMS. WR11000 V1.0 diagnostics have been reported with firmware 2.2.25 DE and M3600 mesh nodes; version 1.3.34 needs follow-up confirmation for the reported refresh-freeze symptom.
 
@@ -11,6 +11,8 @@ Version 1.3.40 switches mesh LED control to the router's per-device LED Control 
 Version 1.3.43 fixes SMS messages staying in the Outbox on firmware that sends in two steps (reported on an LT450 EU V1.0, firmware 1.15.30; awaiting confirmation). If SMS sending from Home Assistant stops working, or a message arrives twice, after updating, please report it with the model, firmware and diagnostics.
 
 Version 1.3.46 fixes the RE1800's connected-devices page being read twice in repeater mode (confirmed by a contributor on real hardware), and stops one Cudy router's tidy-up removing device trackers that belong to another Cudy router entry (reported with an R700 V1.0 on firmware 2.5.4 and an M1500 V1.0 on firmware 2.3.13). If client counts, Wi-Fi band or the top uploader/downloader sensors look wrong on an RE1800 or other extender, please report it with the model, firmware and diagnostics.
+
+Version 1.3.49 adds LTE and 5G band selection, tested on a Cudy P5. If your cellular router's settings page has band checkboxes but no band switches appear, or switching a band does not stick, please report it with the model, firmware and a debug report.
 
 Use this page when reporting a mapped-but-untested model, a new model, or firmware behavior that differs from the wiki.
 
@@ -65,6 +67,7 @@ Mention whether these areas work, are missing, or look wrong:
 - Cellular or modem sensors, especially **Network type** and **Signal strength** on LT500D-style firmware where the router may encode values in classes such as `icon-4g2`.
 - VPN sensors.
 - WISP sensors, especially WISP status, SSID, public IP, protocol, signal, and whether the **WISP enabled** switch appears. If the router web UI shows **System Status > WISP**, mention whether the public IP appears on that page and include diagnostics so the path-style WISP detail route, detailed WISP status routes, likely WISP station interfaces, and discovered WISP page routes can be checked.
+- LTE and 5G band switches, if your router's cellular settings page has band checkboxes: whether they appear, match the router's page, and stay changed after the connection restarts.
 - SMS entities and SMS panel.
 - Mesh node entities.
 - Connected-client devices.

@@ -1,12 +1,13 @@
 # Services and Example Calls
 
-Last reviewed for version 1.3.43.
+Last reviewed for version 1.3.49.
 
 ## Contents
 
 - [`cudy_router.reboot_router`](#cudy_routerreboot_router)
 - [`cudy_router.restart_5g_connection`](#cudy_routerrestart_5g_connection)
 - [`cudy_router.switch_5g_band`](#cudy_routerswitch_5g_band)
+- [`cudy_router.set_cellular_bands`](#cudy_routerset_cellular_bands)
 - [`cudy_router.send_sms`](#cudy_routersend_sms)
 - [`cudy_router.get_sms`](#cudy_routerget_sms)
 - [`cudy_router.delete_sms`](#cudy_routerdelete_sms)
@@ -30,11 +31,27 @@ Optional fields: `entry_id`.
 
 ## `cudy_router.switch_5g_band`
 
-Changes the modem band/network-mode preference.
+Changes the modem's network mode (Auto, LTE only, 5G NSA and so on). Despite its name it does not pick individual frequency bands: for that, use `cudy_router.set_cellular_bands` or the band switches added in 1.3.49.
 
 Fields: `band` (required), `entry_id` (optional).
 
 The `band` field accepts shorthand values that are mapped to the firmware's network-mode selector: `auto`, `5g-only`, `lte-only`, `5g-nsa`. Any other value is passed through directly.
+
+## `cudy_router.set_cellular_bands`
+
+Added in 1.3.49. Chooses which LTE and 5G frequency bands the modem may use, through the router's own **Save & Apply**, so the choice survives a modem restart. Every other cellular setting (APN, SIM slot, network mode) is left exactly as it was.
+
+Optional fields (give at least one):
+
+- `enable`: bands to allow, prefixed `B` for LTE or `N` for 5G, for example `[B8, N78]`. Other bands stay as they are.
+- `disable`: bands to block, with the same prefixes, for example `[B20]`.
+- `lte_bands`: replace the allowed LTE bands with exactly this list, for example `[1, 3, 7, 20]`.
+- `nr5g_bands`: replace the allowed 5G bands with exactly this list, for example `[78]`.
+- `entry_id`: target a specific router.
+
+All the changes in one call are saved together, so the mobile connection restarts once (for about 15 to 25 seconds) rather than once per band. The action fails, and changes nothing, if it names a band the router does not offer or would leave a list with no bands. If the bands are already set as asked, nothing is saved and the connection is not restarted.
+
+The 5G list controls both 5G SA and 5G NSA bands, as the router's own page does. The bands the modem is actually using right now are shown by the existing **Band** sensor.
 
 ## `cudy_router.send_sms`
 
@@ -123,6 +140,20 @@ data:
 service: cudy_router.switch_5g_band
 data:
   band: "auto"
+```
+
+```yaml
+service: cudy_router.set_cellular_bands
+data:
+  enable: [B8, N78]
+  disable: [B20]
+```
+
+```yaml
+service: cudy_router.set_cellular_bands
+data:
+  lte_bands: [1, 3, 7]
+  nr5g_bands: [78]
 ```
 
 ```yaml
