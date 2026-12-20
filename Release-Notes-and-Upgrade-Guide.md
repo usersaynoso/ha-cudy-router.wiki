@@ -1,12 +1,23 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.49.
+Last reviewed for version 1.3.50.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.49**.
+Current documented version: **1.3.50**.
+
+## Version 1.3.50
+
+A small fix for the cellular **Band** sensor: when the modem combined five carriers, the sensor quietly left the last one out. It now lists them all, which is only fair to the band doing a fifth of the work.
+
+Users may notice:
+
+- **Band shows every carrier.** On a connection using carrier aggregation, the sensor's value now lists the primary band and every secondary carrier, for example `B3+B3+B7+B78+B78` rather than `B3+B3+B7+B78`. Found while testing 1.3.49 on a Cudy P5.
+- The `pcc` and `scc1` to `scc4` attributes are unchanged. If a router ever reports more than four secondary carriers, they appear as `scc5` and so on.
+- If you have automations or templates that compare the Band value with a fixed string, check they still match now that the fifth carrier is included.
+- No configuration, entity or service names change. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant.
 
 ## Version 1.3.49
 
