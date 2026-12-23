@@ -1,6 +1,6 @@
 # Supported Model Matrix
 
-Last reviewed for version 1.3.49.
+Last reviewed for version 1.3.51.
 
 This matrix is a scan-friendly view of known Cudy models. The **Cudy P5**, **Cudy P4** and **Cudy LT700** have been tested on real hardware. Other mapped models are expected from emulator or firmware page behavior and need user reports to confirm real-world support.
 
@@ -56,7 +56,7 @@ Version 1.3.43 adds support for SMS firmware that saves a message before sending
 | TR1200 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
 | WR3000E | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
 | WR3000EV2 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
-| WR3000 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
+| WR3000 | Router | Partial | Core, VPN, Clients, Settings, WISP | VPN enabled switch fixed in 1.3.51; the same approach was tested by a user on WR3000 V1.0 with firmware 2.5.41 DE. Other features still need a compatibility report. |
 | WR3000V2 | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |
 | WR3000S | Router | No | Core, VPN, Clients, Settings, WISP | WAN detail support added from diagnostics in 1.3.22; challenge-based login (firmware 2.5.30+) confirmed on hardware in 1.3.36; mesh LED control via the per-device LED page confirmed on hardware (2.5.41 main, 2.5.30 node) in 1.3.40; needs full compatibility report. |
 | WR3000P | Router | No | Core, VPN, Clients, Settings, WISP | Needs compatibility report. |

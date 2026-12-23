@@ -1,6 +1,6 @@
 # Known Limitations and Firmware Quirks
 
-Last reviewed for version 1.3.48.
+Last reviewed for version 1.3.51.
 
 ## Entity Availability Varies
 
@@ -21,6 +21,10 @@ Multi-WAN routers can expose WAN rows differently by model and firmware.
 R700-style routers may expose WAN1/WAN2/WAN3/WAN4 values, but the exact labels and available fields depend on the returned router pages.
 
 Some single-WAN routers, including WR3000S-style firmware, expose richer WAN data on the WAN detail page instead of separate byte-counter labels. When available, the integration uses those detail values for connected time, public IP, WAN IP address, and session upload/download totals.
+
+## Settings That Save But Do Not Apply
+
+Some firmware, such as the WR3000 V1.0 on 2.5.41, saves a settings change and then sends the browser to a second page that applies it. Before version 1.3.51 the integration did not open that second page, so a switch such as **VPN enabled** could have no effect. If a setting still does nothing on 1.3.51 or later, open an issue with a debug report.
 
 ## VPN Page Differences
 

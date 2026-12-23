@@ -1,12 +1,23 @@
 # Release Notes and Upgrade Guide
 
-Last reviewed for version 1.3.50.
+Last reviewed for version 1.3.51.
 
 Use this page with the [GitHub releases page](https://github.com/usersaynoso/ha-cudy-router/releases). GitHub releases are the source of truth for the exact published version history.
 
 ## Current Version
 
-Current documented version: **1.3.50**.
+Current documented version: **1.3.51**.
+
+## Version 1.3.51
+
+The **VPN enabled** switch now really starts and stops the VPN server on routers such as the WR3000. Previously the router politely wrote the request down and then did nothing about it, a management style we have all encountered.
+
+Users may notice:
+
+- **VPN enabled works on the WR3000.** Some firmware saves a settings change first and only applies it when a second page is opened. Your browser does that by itself; the integration did not, so the VPN server never started or stopped. It now opens that second page too. Reported and diagnosed by auto-ie in issue #57, who also tested the same approach on a WR3000 V1.0 (firmware 2.5.41).
+- **Other settings may benefit too.** The VPN, cellular, Wi-Fi, auto-update and WISP settings all save in the same way, so any that changed on screen but had no effect on the router should now be applied. Only the VPN switch has been tried on a real router so far.
+- **Failures are no longer hidden.** If the router saves a change but the page that applies it cannot be loaded, Home Assistant logs an error instead of treating it as a success.
+- No configuration, entity or service names change. Update through the Home Assistant Marketplace (HACS before 2026.11), then **restart** Home Assistant.
 
 ## Version 1.3.50
 
